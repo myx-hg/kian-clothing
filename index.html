@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIAN CLOTHING </title>
+<link rel="icon" type="image/png" href="icon.png?v=99">
+<link rel="shortcut icon" href="icon.png">
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 for crisp icons (WhatsApp, Cart, etc.) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#121212',
+            surface: '#18181B',
+            gold: {
+              DEFAULT: '#C0C0C0',
+              light: '#E5E7EB',
+              dark: '#8E959E',
+            }
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CUSTOM STYLES & TEXTILE TEXTURE (INSPIRED BY KIAN FABRIC MOCKUP)
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0A0A0A;
+      --gold-primary: #C0C0C0;
+      --gold-glow: rgba(192, 192, 192, 0.35);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F5F5F7;
+      overflow-x: hidden;
+    }
+
+    /* Woven Dark Textile Pattern Overlay + Local Background Image Support */
+    .kian-fabric-bg {
+      background-color: #0A0A0A;
+      background-image:
+        linear-gradient(to bottom, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.94)),
+        url('background.jpg'),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
+      background-size: cover, cover, 6px 6px, 6px 6px;
+      background-position: center;
+    }
+
+    .subtle-weave {
+      background-image:
+        repeating-linear-gradient(0deg, rgba(192,192,192,0.03) 0px, rgba(192,192,192,0.03) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px);
+    }
+
+    /* Silver Gradient Text & Shimmer */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F8FAFC 0%, #C0C0C0 50%, #8A919B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #E5E7EB 0%, #C0C0C0 55%, #949BA4 100%);
+      color: #0A0A0A;
+      font-weight: 800;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 24px -6px rgba(192, 192, 192, 0.45);
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -4px rgba(192, 192, 192, 0.65);
+      filter: brightness(1.06);
+    }
+    .gold-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Floating Pulsing Offers Badge on Hero */
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(192, 192, 192, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(192, 192, 192, 0); }
+    }
+    .offers-pulse {
+      animation: pulseGold 2.2s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C0C0C0; }
+  </style>
+</head>
+
+<body class="font-arabic antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- ========================================================================
+       TOP ANNOUNCEMENT BAR
+       ======================================================================== -->
+  <div class="bg-gradient-to-r from-[#111214] via-[#1E2024] to-[#111214] border-b border-gold/25 text-xs sm:text-sm py-2 px-4 text-center">
+    <p class="text-gold-light font-semibold tracking-wide" data-i18n="top_banner">
+      ✨ شحن سريع لجميع مناطق المملكة | استخدم كود <span class="bg-gold text-obsidian px-2 py-0.5 rounded font-extrabold mx-1">KIAN10</span> لخصم 10% على أول طلب
+    </p>
+  </div>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION (STRICT ORDER: HOME -> OFFERS -> PRODUCTS -> CUSTOM -> CART)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+
+      <!-- Brand Logo (Uses local logo.png with graceful inline SVG fallback matching KIAN emblem) -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="logo.png"
+          alt="KIAN CLOTHING"
+          class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          onerror="this.style.display='none'; document.getElementById('kian-svg-fallback').classList.remove('hidden');"
+        />
+        <!-- Fallback Vector Emblem + Wordmark if logo.png is not yet placed in folder -->
+        <div id="kian-svg-fallback" class="hidden flex items-center gap-2.5">
+          <svg class="w-9 h-11 text-white drop-shadow-[0_0_8px_rgba(192,192,192,0.4)]" viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="3.2">
+            <path d="M40 6 C22 28, 22 52, 40 72 C58 52, 58 28, 40 6 Z" stroke="#C0C0C0"/>
+            <path d="M40 24 C16 44, 16 70, 40 94 C64 70, 64 44, 40 24 Z" />
+            <path d="M24 38 C10 54, 14 76, 32 90" stroke="#C0C0C0"/>
+            <path d="M56 38 C70 54, 66 76, 48 90" stroke="#C0C0C0"/>
+          </svg>
+          <div class="leading-none">
+            <span class="block text-xl sm:text-2xl font-black tracking-[0.22em] text-white">KIAN</span>
+            <span class="block text-[10px] tracking-[0.35em] text-gold font-semibold mt-1">CLOTHING</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links (Strict Order) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold">
+        <a href="#home" class="nav-link text-white hover:text-gold transition" data-i18n="nav_home">الرئيسية</a>
+        <a href="#offers" class="nav-link flex items-center gap-1.5 text-gold hover:text-gold-light transition">
+          <i class="fa-solid fa-fire-flame-curved text-xs"></i>
+          <span data-i18n="nav_offers">العروض</span>
+        </a>
+        <a href="#products" class="nav-link text-zinc-300 hover:text-gold transition" data-i18n="nav_products">المنتجات</a>
+        <a href="#custom-design" class="nav-link text-zinc-300 hover:text-gold transition" data-i18n="nav_custom">التصميم الخاص</a>
+        <a href="#cart-checkout" class="nav-link text-zinc-300 hover:text-gold transition" data-i18n="nav_cart">عربة التسوق</a>
+      </nav>
+
+      <!-- Action Controls: Language Toggle, User Account/Rewards, Cart Counter, Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+
+        <!-- Language Switcher (عربي / EN) -->
+        <button
+          type="button"
+          id="langToggleBtn"
+          onclick="toggleLanguage()"
+          class="px-3 py-2 rounded-xl border border-gold/40 bg-zinc-900/80 hover:bg-gold hover:text-obsidian text-gold text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          title="Switch Language"
+        >
+          <i class="fa-solid fa-globe"></i>
+          <span id="langLabel">EN</span>
+        </button>
+
+        <!-- Account & Rewards Button -->
+        <button
+          type="button"
+          onclick="openAuthModal()"
+          class="px-3 py-2 rounded-xl border border-white/15 bg-zinc-900/90 hover:border-gold/60 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2"
+        >
+          <i class="fa-regular fa-user text-gold"></i>
+          <span id="headerUserText" class="hidden sm:inline" data-i18n="nav_account">حسابي / المكافآت</span>
+          <span id="headerPointsBadge" class="hidden bg-gold/20 text-gold border border-gold/40 px-2 py-0.5 rounded-full text-[11px] font-extrabold">0 pts</span>
+        </button>
+
+        <!-- Quick Jump to Cart with Live Item Count -->
+        <a
+          href="#cart-checkout"
+          class="relative p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-gold text-obsidian hover:bg-gold-light font-extrabold text-sm transition flex items-center gap-2"
+        >
+          <i class="fa-solid fa-bag-shopping text-base"></i>
+          <span class="hidden md:inline" data-i18n="nav_cart_short">العربة</span>
+          <span id="cartCountBadge" class="bg-obsidian text-gold text-xs font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-xl border border-white/15 bg-zinc-900 text-white hover:text-gold"
+          aria-label="Menu"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (Strict Order) -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-4 py-4 space-y-2">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5 text-white font-bold" data-i18n="nav_home">الرئيسية</a>
+      <a href="#offers" onclick="toggleMobileMenu()" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-gold/10 border border-gold/30 text-gold font-extrabold">
+        <span data-i18n="nav_offers">العروض</span>
+        <span class="text-xs bg-gold text-obsidian px-2 py-0.5 rounded-full">HOT</span>
+      </a>
+      <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200 font-bold" data-i18n="nav_products">المنتجات</a>
+      <a href="#custom-design" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200 font-bold" data-i18n="nav_custom">التصميم الخاص</a>
+      <a href="#cart-checkout" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200 font-bold" data-i18n="nav_cart">عربة التسوق</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: HOME (الرئيسية) + FLOATING OFFERS ICON + FABRICS & QUALITY
+         ====================================================================== -->
+    <section id="home" class="kian-fabric-bg relative border-b border-white/10">
+      <!-- Ambient Silver Radial Glow -->
+      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_25%,rgba(192,192,192,0.14),transparent_65%)]"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24 relative z-10">
+
+        <!-- Featured Floating/Prominent Offers Icon Pill right on Home Screen -->
+        <div class="flex justify-center mb-8">
+          <a
+            href="#offers"
+            class="offers-pulse inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-zinc-950/90 border border-gold/60 hover:border-gold transition group"
+          >
+            <span class="w-8 h-8 rounded-full bg-gold text-obsidian flex items-center justify-center text-sm shadow-md group-hover:rotate-12 transition-transform">
+              <i class="fa-solid fa-tags"></i>
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-white" data-i18n="hero_offers_pill">
+              عروض إطلاق KIAN الحصرية — خصومات تصل إلى 30%
+            </span>
+            <i class="fa-solid fa-arrow-down text-gold text-xs animate-bounce"></i>
+          </a>
+        </div>
+
+        <!-- Hero Main Copy & Branding -->
+        <div class="text-center max-w-4xl mx-auto">
+          <p class="text-gold tracking-[0.25em] uppercase text-xs sm:text-sm font-extrabold mb-3" data-i18n="hero_kicker">
+            LUXURY STREETWEAR & CASUAL ESSENTIALS
+          </p>
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-tight mb-6">
+            <span data-i18n="hero_title_1">ارتدِ الفخامة بطابع</span>
+            <span class="gold-gradient-text block sm:inline" data-i18n="hero_title_2">كاجوال عصري   </span>
+          </h1>
+          <p class="text-zinc-300 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-9" data-i18n="hero_subtitle">
+            في <strong class="text-white">KIAN CLOTHING</strong> ندمج بين قصّات الستريت وير الجريئة وأجود أنواع القطن الثقيل، لنمنحك قطعاً تدوم وتلفت الأنظار في كل تفصيلة.
+          </p>
+
+          <!-- Primary Hero CTAs -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#products" class="gold-btn px-8 py-4 rounded-2xl text-base flex items-center gap-2.5">
+              <i class="fa-solid fa-shirt"></i>
+              <span data-i18n="hero_cta_shop">اتفرج علي الجديد دلوقتي </span>
+            </a>
+            <a href="#offers" class="px-7 py-4 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 border border-gold/40 text-gold font-extrabold text-base flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-bolt"></i>
+              <span data-i18n="hero_cta_offers">شوف العروض</span>
+            </a>
+            <a href="#custom-design" class="px-7 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-base flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
+              <span data-i18n="hero_cta_custom">صمّم حتتك بنفسك</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             FABRICS & QUALITY SHOWCASE BLOCK (نبذة عن الخامات والجودة)
+             ================================================================== -->
+        <div class="mt-16 sm:mt-24">
+          <div class="bg-zinc-950/85 backdrop-blur-md border border-gold/25 rounded-3xl p-6 sm:p-10 shadow-2xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-white/10 pb-6">
+              <div>
+                <span class="text-gold text-xs font-extrabold tracking-widest uppercase" data-i18n="fabric_badge">معايير الجودة في KIAN</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1" data-i18n="fabric_heading">خامات مختارة بعناية لتعيش معك</h2>
+              </div>
+              <p class="text-zinc-400 text-sm max-w-md" data-i18n="fabric_desc">
+                كل قطعة من KIAN تمر بفحص دقيق للنسيج والصبغة والخياطة لضمان ثبات اللون والراحة طوال اليوم.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Feature 1 -->
+              <div class="p-5 rounded-2xl bg-surface/90 border border-white/10 hover:border-gold/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xl mb-4">
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mb-1.5" data-i18n="fab_1_t">قطن ثقيل 100% (400 GSM)</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="fab_1_d">نسيج قطني فاخر مبطن و عالي الكثافة يحافظ على هيكل القصّة الأوفر سايز بدون انكماش أو ترهل بعد الغسيل.</p>
+              </div>
+
+              <!-- Feature 2 -->
+              <div class="p-5 rounded-2xl bg-surface/90 border border-white/10 hover:border-gold/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xl mb-4">
+                  <i class="fa-solid fa-wind"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mb-1.5" data-i18n="fab_2_t">ملمس ناعم وتهوية مثالية</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="fab_2_d">معالجة خاصة للألياف تمنحك ملمساً داخلياً ناعماً على البشرة وتهوية مريحة تناسب أجواء المملكة.</p>
+              </div>
+
+              <!-- Feature 3 -->
+              <div class="p-5 rounded-2xl bg-surface/90 border border-white/10 hover:border-gold/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xl mb-4">
+                  <i class="fa-solid fa-stamp"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mb-1.5" data-i18n="fab_3_t">طباعة وتطريز عالي الثبات</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="fab_3_d">تقنيات طباعة حرارية بارزة وتطريز متقن لا يتشقق ولا يبهت مع الاستخدام المتكرر.</p>
+              </div>
+
+              <!-- Feature 4 -->
+              <div class="p-5 rounded-2xl bg-surface/90 border border-white/10 hover:border-gold/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xl mb-4">
+                  <i class="fa-solid fa-scissors"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mb-1.5" data-i18n="fab_4_t">خياطة مزدوجة معززة</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="fab_4_d">درزات مزدوجة عند الأكتاف والياقة والأكمام تضمن متانة فائقة ومظهراً احترافياً.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: OFFERS (قسم العروض)
+         ====================================================================== -->
+    <section id="offers" class="py-16 sm:py-24 subtle-weave border-b border-white/10 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold mb-3">
+              <i class="fa-solid fa-fire"></i>
+              <span data-i18n="offers_tag">عروض لفترة محدودة</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="offers_title">عروض وباقات KIAN الحصرية</h2>
+          </div>
+          <p class="text-zinc-400 text-sm sm:text-base" data-i18n="offers_sub">وفّر أكثر مع الباقات المتكاملة والخصومات المباشرة بالريال السعودي</p>
+        </div>
+
+        <!-- Dynamic Offers Grid -->
+        <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: PRODUCTS CATALOG (قسم المنتجات)
+         ====================================================================== -->
+    <section id="products" class="py-16 sm:py-24 bg-charcoal/60 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header & Category Filters -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div>
+            <span class="text-gold text-xs font-extrabold tracking-widest uppercase" data-i18n="prod_tag">تشكيلة 2026</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1" data-i18n="prod_title">منتجات KIAN CLOTHING</h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="categoryFilters">
+            <button type="button" onclick="filterProducts('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-extrabold bg-gold text-obsidian transition" data-i18n="cat_all">الكل</button>
+            <button type="button" onclick="filterProducts('hoodies')" data-cat="hoodies" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-surface text-zinc-300 border border-white/10 hover:border-gold/50 transition" data-i18n="cat_hoodies">هوديز</button>
+            <button type="button" onclick="filterProducts('tshirts')" data-cat="tshirts" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-surface text-zinc-300 border border-white/10 hover:border-gold/50 transition" data-i18n="cat_tshirts">تيشيرتات أوفر سايز</button>
+            <button type="button" onclick="filterProducts('sets')" data-cat="sets" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-surface text-zinc-300 border border-white/10 hover:border-gold/50 transition" data-i18n="cat_sets">أطقم وبناطيل</button>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: CUSTOM DESIGN STUDIO (قسم التصميم الخاص)
+         ====================================================================== -->
+    <section id="custom-design" class="py-16 sm:py-24 subtle-weave border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold mb-3">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span data-i18n="custom_tag">KIAN BESPOKE STUDIO</span>
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="custom_title">صمّم حتّتك الخاصة على ذوقك</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-2" data-i18n="custom_sub">
+            اختر نوع القطعة، الفئة واللون، المقاس، ومكان الطباعة أو التطريز، وشاهد السعر الفوري وأضفها مباشرة للسلة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Live Visual Preview Card -->
+          <div class="lg:col-span-5 bg-surface border border-gold/30 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-2xl">
+            <div class="w-full flex items-center justify-between text-xs text-zinc-400 mb-4 gap-2">
+              <span class="font-bold text-gold shrink-0"><i class="fa-solid fa-eye me-1"></i> <span data-i18n="custom_preview_lbl">معاينة التصميم</span></span>
+              <span id="previewBadge" class="px-2.5 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-bold truncate">HOODIE • أوفر سايز • أسود • M</span>
+            </div>
+
+            <!-- Dynamic Apparel SVG Mockup -->
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center my-2">
+              <svg id="customGarmentSvg" viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)] transition-all duration-300">
+                <!-- Garment Body -->
+                <path id="garmentShape" d="M65 42 L92 32 C102 44, 138 44, 148 32 L175 42 L212 86 L186 108 L170 88 L170 205 L70 205 L70 88 L54 108 L28 86 Z" fill="#121212" stroke="#C0C0C0" stroke-width="2.2"/>
+                <!-- Hoodie Hood Detail (toggled via JS) -->
+                <path id="hoodDetail" d="M88 34 C95 14, 145 14, 152 34 C140 50, 100 50, 88 34 Z" fill="#121212" stroke="#C0C0C0" stroke-width="1.8"/>
+                <!-- KIAN Neck Label -->
+                <rect x="108" y="48" width="24" height="8" rx="2" fill="#C0C0C0"/>
+                <!-- Custom Print Graphic Placeholder -->
+                <rect id="printAreaBox" x="92" y="85" width="56" height="56" rx="8" fill="rgba(192,192,192,0.12)" stroke="#C0C0C0" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <text id="previewCustomText" x="120" y="116" text-anchor="middle" fill="#C0C0C0" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, Cairo, sans-serif">KIAN CUSTOM</text>
+              </svg>
+            </div>
+
+            <!-- Live Price Box -->
+            <div class="w-full mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
+              <div class="text-start">
+                <span class="block text-xs text-zinc-400" data-i18n="custom_est_price">التكلفة التقديرية</span>
+                <span class="text-2xl sm:text-3xl font-black text-gold"><span id="customPriceDisplay">120</span> <span class="text-sm font-bold" data-i18n="currency">ر.س</span></span>
+              </div>
+              <span class="text-xs text-zinc-400 bg-black/50 px-3 py-1.5 rounded-xl border border-white/10" data-i18n="custom_turnaround">تنفيذ خلال 3-5 أيام</span>
+            </div>
+          </div>
+
+          <!-- Interactive Custom Builder Form -->
+          <div class="lg:col-span-7 bg-surface border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Garment Type -->
+              <div>
+                <label class="block text-xs font-extrabold text-zinc-300 mb-2" data-i18n="custom_type_lbl">نوع القطعة</label>
+                <select id="customType" onchange="updateCustomPreview()" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm font-bold outline-none">
+                  <option value="hoodie" data-price="120" data-i18n="opt_hoodie">هودي ثقيل 400 GSM (120 ر.س)</option>
+                  <option value="tee" data-price="90" data-i18n="opt_tee">تيشيرت أوفر سايز (90 ر.س)</option>
+                  <option value="sweatshirt" data-price="110" data-i18n="opt_sweatshirt">سويتشيرت بدون قبعة (110 ر.س)</option>
+                </select>
+              </div>
+
+              <!-- Base Color & Fit Category -->
+              <div>
+                <label class="block text-xs font-extrabold text-zinc-300 mb-2" data-i18n="custom_color_lbl">اللون والفئة (أوفر سايز / عادي)</label>
+                <select id="customColor" onchange="updateCustomPreview()" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm font-bold outline-none">
+                  <option value="#121212" data-fit="oversized" data-fit-ar="أوفر سايز" data-fit-en="Oversized" data-name-ar="أسود" data-name-en="Black">أسود — أوفر سايز / Black — Oversized</option>
+                  <option value="#4A151B" data-fit="oversized" data-fit-ar="أوفر سايز" data-fit-en="Oversized" data-name-ar="برجاندي" data-name-en="Burgundy">برجاندي — أوفر سايز / Burgundy — Oversized</option>
+                  <option value="#EAE5DC" data-fit="oversized" data-fit-ar="أوفر سايز" data-fit-en="Oversized" data-name-ar="أوف وايت" data-name-en="Off-White">أوف وايت — أوفر سايز / Off-White — Oversized</option>
+                  <option value="#121212" data-fit="regular" data-fit-ar="عادي" data-fit-en="Regular" data-name-ar="أسود" data-name-en="Black">أسود — عادي / Black — Regular</option>
+                  <option value="#4A151B" data-fit="regular" data-fit-ar="عادي" data-fit-en="Regular" data-name-ar="برجاندي" data-name-en="Burgundy">برجاندي — عادي / Burgundy — Regular</option>
+                  <option value="#71717A" data-fit="regular" data-fit-ar="عادي" data-fit-en="Regular" data-name-ar="رصاصي" data-name-en="Grey">رصاصي — عادي / Grey — Regular</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Size -->
+              <div>
+                <label class="block text-xs font-extrabold text-zinc-300 mb-2" data-i18n="custom_size_lbl">المقاس</label>
+                <div class="grid grid-cols-4 gap-2" id="customSizeGroup">
+                  <button type="button" onclick="selectCustomSize('S')" class="csize-btn py-2.5 rounded-xl border border-white/15 bg-obsidian text-sm font-extrabold text-zinc-300">S</button>
+                  <button type="button" onclick="selectCustomSize('M')" class="csize-btn py-2.5 rounded-xl border border-gold bg-gold text-sm font-extrabold text-obsidian">M</button>
+                  <button type="button" onclick="selectCustomSize('L')" class="csize-btn py-2.5 rounded-xl border border-white/15 bg-obsidian text-sm font-extrabold text-zinc-300">L</button>
+                  <button type="button" onclick="selectCustomSize('XL')" class="csize-btn py-2.5 rounded-xl border border-white/15 bg-obsidian text-sm font-extrabold text-zinc-300">XL</button>
+                </div>
+              </div>
+
+              <!-- Print Placement -->
+              <div>
+                <label class="block text-xs font-extrabold text-zinc-300 mb-2" data-i18n="custom_place_lbl">مكان التصميم (+20 ر.س للطباعة المزدوجة)</label>
+                <select id="customPlacement" onchange="updateCustomPreview()" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm font-bold outline-none">
+                  <option value="front" data-extra="0" data-i18n="place_front">الصدر (أمامي)</option>
+                  <option value="back" data-extra="0" data-i18n="place_back">الظهر كامل (خلفي)</option>
+                  <option value="both" data-extra="20" data-i18n="place_both">أمامي + خلفي (+20 ر.س)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Custom Text / Graphic Brief -->
+            <div>
+              <label class="block text-xs font-extrabold text-zinc-300 mb-2" data-i18n="custom_text_lbl">النص المطلوب طباعته أو وصف الرسمة</label>
+              <input
+                type="text"
+                id="customTextInput"
+                oninput="updateCustomPreview()"
+                maxlength="28"
+                placeholder="مثال: اسمك، عبارة، أو وصف شعارك..."
+                class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none"
+              />
+            </div>
+
+            <!-- Reference File Note -->
+            <div>
+              <label class="block text-xs font-extrabold text-zinc-300 mb-2" data-i18n="custom_file_lbl">تحديد صورة التصميم (سيتم إرسالها كصورة في محادثة واتساب بعد تأكيد الطلب)</label>
+              <input
+                type="file"
+                id="customFileInput"
+                accept="image/*"
+                class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-zinc-400 file:me-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-gold file:text-obsidian file:font-extrabold cursor-pointer"
+              />
+              <p class="text-[11px] text-gold/90 mt-1.5" data-i18n="custom_file_hint">
+                <i class="fa-brands fa-whatsapp me-1"></i> روابط واتساب لا ترفع الملفات تلقائياً؛ بعد إتمام الطلب سيظهر لك زر مباشر لإرسال صورة التصميم في المحادثة مع رقم طلبك.
+              </p>
+            </div>
+
+            <!-- Add Custom Piece to Cart -->
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button type="button" onclick="addCustomDesignToCart()" class="gold-btn flex-1 py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span data-i18n="custom_add_btn">إضافة التصميم الخاص إلى العربة</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: CART & CHECKOUT (عربة التسوق، قسائم الخصم، والدفع الكامل)
+         ====================================================================== -->
+    <section id="cart-checkout" class="py-16 sm:py-24 bg-charcoal/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="mb-10">
+          <span class="text-gold text-xs font-extrabold tracking-widest uppercase" data-i18n="cart_tag">إتمام الطلب</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1" data-i18n="cart_title">عربة التسوق والدفع</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT/RIGHT COLUMN 1: CART ITEMS + COUPON + LOYALTY POINTS -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-surface border border-white/10 rounded-3xl p-6">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-bag-shopping text-gold"></i>
+                  <span data-i18n="cart_items_heading">المنتجات المختارة</span>
+                </h3>
+                <button type="button" onclick="clearCart()" class="text-xs text-zinc-400 hover:text-red-400 transition font-bold" data-i18n="cart_clear">إفراغ العربة</button>
+              </div>
+
+              <!-- Dynamic Cart List -->
+              <div id="cartItemsContainer" class="space-y-4">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
+
+            <!-- PROMO / COUPON CODE BOX -->
+            <div class="bg-surface border border-gold/25 rounded-3xl p-6">
+              <label class="block text-sm font-extrabold text-white mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-ticket text-gold"></i>
+                <span data-i18n="coupon_heading">قسيمة الخصم (Promo Code)</span>
+              </label>
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="couponInput"
+                  placeholder="KIAN10 / KIAN20"
+                  class="flex-1 bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm font-bold uppercase outline-none"
+                />
+                <button type="button" onclick="applyCoupon()" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-extrabold text-sm transition" data-i18n="coupon_apply">
+                  تطبيق
+                </button>
+              </div>
+              <p id="couponFeedback" class="text-xs mt-2 hidden"></p>
+
+              <!-- Loyalty Points Redemption Box (Visible when logged in) -->
+              <div id="pointsRedeemBox" class="hidden mt-4 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs font-extrabold text-gold" data-i18n="points_avail_lbl">رصيد نقاط المكافآت المتاح:</p>
+                  <p class="text-xs text-zinc-400"><span id="checkoutUserPoints">0</span> <span data-i18n="points_unit">نقطة</span> (= <span id="checkoutPointsValue">0</span> <span data-i18n="currency">ر.س</span>)</p>
+                </div>
+                <button type="button" id="redeemPointsBtn" onclick="toggleRedeemPoints()" class="px-4 py-2 rounded-xl border border-gold text-gold hover:bg-gold hover:text-obsidian text-xs font-extrabold transition" data-i18n="points_redeem_btn">
+                  استبدال النقاط
+                </button>
+              </div>
+            </div>
+
+            <!-- ORDER SUMMARY TOTALS -->
+            <div class="bg-surface border border-white/10 rounded-3xl p-6 space-y-3 text-sm">
+              <div class="flex justify-between text-zinc-300">
+                <span data-i18n="sum_subtotal">المجموع الفرعي</span>
+                <span class="font-bold"><span id="subtotalVal">0</span> <span data-i18n="currency">ر.س</span></span>
+              </div>
+              <div class="flex justify-between text-zinc-300">
+                <span data-i18n="sum_shipping">رسوم التوصيل</span>
+                <span class="font-bold" id="shippingVal">25 <span data-i18n="currency">ر.س</span></span>
+              </div>
+              <div id="discountRow" class="hidden flex justify-between text-emerald-400 font-bold">
+                <span data-i18n="sum_discount">الخصم (قسيمة + نقاط)</span>
+                <span>-<span id="discountVal">0</span> <span data-i18n="currency">ر.س</span></span>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex justify-between items-center text-lg font-black text-white">
+                <span data-i18n="sum_total">الإجمالي النهائي</span>
+                <span class="text-2xl text-gold"><span id="totalVal">0</span> <span class="text-sm" data-i18n="currency">ر.س</span></span>
+              </div>
+              <p class="text-[11px] text-zinc-400 pt-1">
+                <i class="fa-solid fa-award text-gold me-1"></i>
+                <span data-i18n="earn_points_note">ستحصل على 1 نقطة مكافآت مقابل كل 1 ريال تنفقه عند تسجيل الدخول!</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: CUSTOMER SHIPPING DETAILS & PAYMENT METHODS -->
+          <div class="lg:col-span-6 bg-surface border border-gold/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <h3 class="text-xl font-black text-white mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-gold"></i>
+              <span data-i18n="checkout_heading">بيانات الشحن وطريقة الدفع</span>
+            </h3>
+
+            <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-5">
+              <!-- Customer Info -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_name">الاسم الكامل *</label>
+                  <input type="text" id="custName" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="محمد العتيبي" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_phone">رقم الجوال (واتساب) *</label>
+                  <input type="tel" id="custPhone" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="05XXXXXXXX" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_city">المدينة *</label>
+                  <input type="text" id="custCity" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="الرياض / جدة / الدمام..." />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_address">الحي والشارع *</label>
+                  <input type="text" id="custAddress" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="حي الياسمين، شارع..." />
+                </div>
+              </div>
+
+              <!-- PAYMENT METHODS SELECTOR -->
+              <div class="pt-2">
+                <label class="block text-sm font-extrabold text-white mb-3" data-i18n="pay_method_title">اختر طريقة الدفع *</label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- 1. Cash on Delivery -->
+                  <label class="pay-option cursor-pointer border border-gold bg-gold/10 rounded-2xl p-4 flex items-center gap-3 transition">
+                    <input type="radio" name="paymentMethod" value="cod" checked onchange="handlePaymentMethodChange('cod')" class="accent-[#C0C0C0] w-4 h-4" />
+                    <div>
+                      <span class="block text-sm font-extrabold text-white"><i class="fa-solid fa-hand-holding-dollar text-gold me-1.5"></i><span data-i18n="pay_cod">الدفع عند الاستلام</span></span>
+                      <span class="text-[11px] text-zinc-400" data-i18n="pay_cod_sub">ادفع نقداً أو شبكة عند استلام طلبك</span>
+                    </div>
+                  </label>
+
+                  <!-- 2. Bank Transfer -->
+                  <label class="pay-option cursor-pointer border border-white/15 bg-obsidian rounded-2xl p-4 flex items-center gap-3 transition hover:border-gold/50">
+                    <input type="radio" name="paymentMethod" value="bank" onchange="handlePaymentMethodChange('bank')" class="accent-[#C0C0C0] w-4 h-4" />
+                    <div>
+                      <span class="block text-sm font-extrabold text-white"><i class="fa-solid fa-building-columns text-gold me-1.5"></i><span data-i18n="pay_bank">تحويل بنكي</span></span>
+                      <span class="text-[11px] text-zinc-400" data-i18n="pay_bank_sub">تحويل مباشر لحساب المتجر</span>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Dynamic Payment Details Drawer -->
+                <div id="bankDetailsBox" class="hidden mt-4 p-4 rounded-2xl bg-obsidian border border-gold/40 space-y-2 text-xs">
+                  <p class="font-extrabold text-gold" data-i18n="bank_box_title">بيانات التحويل البنكي (مصرف الراجحي):</p>
+                  <p class="text-zinc-300"><span data-i18n="bank_acc_name">اسم المستفيد:</span> <strong class="text-white" id="displayBankName">KIAN CLOTHING</strong></p>
+                  <div class="flex items-center justify-between bg-surface p-2.5 rounded-xl border border-white/10">
+                    <code id="ibanText" class="text-gold font-mono font-bold text-xs sm:text-sm">SA00 8000 0000 6080 1000 0000</code>
+                    <button type="button" onclick="copyIban()" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian font-extrabold text-xs hover:bg-gold-light">
+                      <i class="fa-regular fa-copy me-1"></i><span data-i18n="copy_iban">نسخ الآيبان</span>
+                    </button>
+                  </div>
+                  <p class="text-zinc-400" data-i18n="bank_note">يرجى إرفاق صورة إيصال التحويل في محادثة واتساب بعد تأكيد الطلب.</p>
+                </div>
+              </div>
+
+              <!-- Submit Order CTA -->
+              <button type="submit" class="gold-btn w-full py-4 rounded-2xl text-base sm:text-lg flex items-center justify-center gap-2.5 mt-4">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span data-i18n="confirm_order_btn">تأكيد الطلب وإرساله</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="bg-obsidian border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl font-black tracking-[0.2em] text-white">KIAN</span>
+        <span class="text-xs tracking-[0.3em] text-gold font-bold">CLOTHING</span>
+      </div>
+
+      <p class="text-zinc-500 text-xs sm:text-sm text-center" data-i18n="footer_copy">
+        © 2026 KIAN CLOTHING. جميع الحقوق محفوظة — صُمم بشغف لعشاق الستريت وير.
+      </p>
+
+      <div class="flex items-center gap-4 text-zinc-400">
+        <a href="https://www.instagram.com/kian_brand.sa?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" class="hover:text-gold transition text-lg" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@kian_brand.sa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="hover:text-gold transition text-lg" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.facebook.com/share/1AQeC2ybB8/?mibextid=wwXIfr" target="_blank" rel="noopener" class="hover:text-gold transition text-lg" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       USER AUTHENTICATION & LOYALTY REWARDS MODAL (تسجيل الدخول / حساب جديد)
+       ======================================================================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-gold/40 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+      <button type="button" onclick="closeAuthModal()" class="absolute top-5 end-5 text-zinc-400 hover:text-white text-xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Logged-Out View: Login / Sign Up Tabs -->
+      <div id="authFormsView">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 text-gold text-xl mb-3">
+            <i class="fa-solid fa-crown"></i>
+          </span>
+          <h3 class="text-2xl font-black text-white" data-i18n="auth_title">نادي مكافآت KIAN</h3>
+          <p class="text-xs text-zinc-400 mt-1" data-i18n="auth_sub">سجّل الآن واحصل على 100 نقطة ترحيبية فورية!</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-obsidian rounded-xl mb-5">
+          <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg bg-gold text-obsidian text-xs font-extrabold" data-i18n="tab_register">حساب جديد (+100 نقطة)</button>
+          <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-zinc-400 text-xs font-bold" data-i18n="tab_login">تسجيل الدخول</button>
+        </div>
+
+        <!-- Register Form -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="auth_name">الاسم</label>
+            <input type="text" id="regName" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="auth_phone">رقم الجوال</label>
+            <input type="tel" id="regPhone" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="05XXXXXXXX" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="auth_pass">كلمة المرور</label>
+            <input type="password" id="regPass" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+          <button type="submit" class="gold-btn w-full py-3.5 rounded-xl text-sm" data-i18n="btn_create_acc">إنشاء الحساب واستلام 100 نقطة</button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="auth_phone">رقم الجوال</label>
+            <input type="tel" id="loginPhone" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="05XXXXXXXX" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="auth_pass">كلمة المرور</label>
+            <input type="password" id="loginPass" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+          <button type="submit" class="gold-btn w-full py-3.5 rounded-xl text-sm" data-i18n="btn_login">دخول</button>
+        </form>
+      </div>
+
+      <!-- Logged-In Profile & Rewards Dashboard View -->
+      <div id="userProfileView" class="hidden text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-gold/20 border-2 border-gold text-gold flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+        <div>
+          <h3 id="profileUserName" class="text-xl font-black text-white"></h3>
+          <p id="profileUserPhone" class="text-xs text-zinc-400 mt-0.5"></p>
+        </div>
+
+        <div class="bg-obsidian border border-gold/40 rounded-2xl p-5">
+          <span class="text-xs text-zinc-400 block" data-i18n="profile_pts_lbl">رصيد مكافآتك الحالي</span>
+          <span id="profilePointsVal" class="text-4xl font-black text-gold my-1 block">100</span>
+          <span class="text-xs text-emerald-400 font-bold" data-i18n="profile_pts_rule">كل 10 نقاط = 1 ريال خصم عند الدفع</span>
+        </div>
+
+        <button type="button" onclick="logoutUser()" class="w-full py-3 rounded-xl border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-extrabold transition" data-i18n="btn_logout">
+          تسجيل الخروج
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM TOAST NOTIFICATION & ORDER CONFIRMATION MODAL
+       ======================================================================== -->
+  <div id="toastBox" class="fixed bottom-5 start-5 z-50 hidden items-center gap-3 bg-zinc-900 border border-gold text-white px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-bold">
+    <i class="fa-solid fa-circle-check text-gold text-lg"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-gold rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="text-2xl font-black text-white" data-i18n="order_done_title">تم تسجيل طلبك بنجاح!</h3>
+      <p class="text-sm text-zinc-300 leading-relaxed" data-i18n="order_done_desc">
+        شكراً لثقتك بـ <strong class="text-gold">KIAN CLOTHING</strong>. اضغط على الزر أدناه لإرسال تفاصيل فاتورتك مباشرة عبر واتساب لتأكيد الشحن الفوري.
+      </p>
+      <div id="customArtworkReminder" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-xs leading-relaxed text-start" data-i18n="custom_artwork_modal_note">
+        <strong class="block text-amber-300 mb-1"><i class="fa-solid fa-image me-1"></i> تنبيه بخصوص صورة التصميم الخاص:</strong>
+        بعد فتح محادثة واتساب، يرجى إرفاق صورة التصميم من جهازك مباشرة في الشات مع ذكر رقم الطلب حتى نتمكن من معاينتها وتنفيذها بدقة.
+      </div>
+      <div class="bg-obsidian border border-white/10 rounded-2xl p-4 text-start text-xs text-zinc-300 font-mono whitespace-pre-line max-h-48 overflow-y-auto" id="orderReceiptPreview"></div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="whatsappSendLink" href="#" target="_blank" rel="noopener" class="gold-btn flex-1 py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span data-i18n="send_wa_btn">إرسال الطلب عبر واتساب</span>
+        </a>
+        <button type="button" onclick="closeOrderModal()" class="px-5 py-3.5 rounded-xl bg-zinc-800 text-white text-sm font-bold hover:bg-zinc-700" data-i18n="close_btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PRODUCTION JAVASCRIPT ENGINE (CONFIG, CATALOG, CART, AUTH, I18N)
+       ======================================================================== -->
+  <script>
+    /**
+     * 1. STORE CONFIGURATION
+     */
+    const STORE_CONFIG = {
+      whatsappNumber: '966541800437',
+      bankName: 'مصرف الراجحي - Al Rajhi Bank',
+      accountHolder: 'KIAN CLOTHING',
+      iban: 'SA67 8000 0869 6080 1236 1677',
+      shippingFee: 25,
+      freeShippingThreshold: 350,
+      promoCodes: {
+        'KIAN10': { type: 'percent', value: 10 },
+        'KIAN20': { type: 'percent', value: 20 },
+        'WELCOME50': { type: 'fixed', value: 50 }
+      }
+    };
+
+    /**
+     * 2. PRODUCT & OFFERS CATALOG (SAR)
+     */
+    const OFFERS_DATA = [
+      {
+        id: 'offer-bundle-1',
+        badgeAr: 'وفر 90 ر.س',
+        badgeEn: 'SAVE 90 SAR',
+        titleAr: 'باقة الشتاء الملكية (2 هودي)',
+        titleEn: 'Royal Winter Duo (2 Hoodies)',
+        descAr: 'اختر قطعتين من هوديز KIAN الثقيلة 400 GSM بلونك المفضل وبسعر خاص.',
+        descEn: 'Get two heavyweight 400 GSM KIAN hoodies in your choice of colors.',
+        oldPrice: 299,
+        price: 240,
+        icon: 'fa-crown'
+      },
+      {
+        id: 'offer-bundle-2',
+        badgeAr: 'خصم 25%',
+        badgeEn: '25% OFF',
+        titleAr: 'باقة الستريت وير المتكاملة',
+        titleEn: 'Complete Streetwear Set',
+        descAr: 'هودي أوفر سايز + تيشيرت قطني فاخر بتطريز شعار KIAN الفضي.',
+        descEn: 'Oversized heavy hoodie + luxury cotton tee with silver KIAN embroidery.',
+        oldPrice: 299,
+        price: 250,
+        icon: 'fa-bolt'
+      },
+      {
+        id: 'offer-bundle-3',
+        badgeAr: 'الأكثر طلباً',
+        badgeEn: 'BEST VALUE',
+        titleAr: 'عرض الـ 3 تيشيرتات أوفر سايز',
+        titleEn: '3x Oversized Tees Pack',
+        descAr: 'ثلاث تيشيرتات كاجوال بقصة عصرية وخامة قطن باردة عالية الثبات.',
+        descEn: 'Three modern drop-shoulder tees crafted from breathable heavy cotton.',
+        oldPrice: 289,
+        price: 240,
+        icon: 'fa-fire'
+      }
+    ];
+
+    const OVERSIZED_COLORS = [
+      { id: 'black', hex: '#121212', nameAr: 'أسود', nameEn: 'Black' },
+      { id: 'burgundy', hex: '#4A151B', nameAr: 'برجاندي', nameEn: 'Burgundy' },
+      { id: 'offwhite', hex: '#EAE5DC', nameAr: 'أوف وايت', nameEn: 'Off-White' }
+    ];
+
+    const REGULAR_COLORS = [
+      { id: 'black', hex: '#121212', nameAr: 'أسود', nameEn: 'Black' },
+      { id: 'burgundy', hex: '#4A151B', nameAr: 'برجاندي', nameEn: 'Burgundy' },
+      { id: 'grey', hex: '#71717A', nameAr: 'رصاصي', nameEn: 'Grey' }
+    ];
+
+    const PRODUCTS_DATA = [
+      {
+        id: 'prod-mond-hoodie',
+        category: 'hoodies',
+        fitType: 'regular',
+        image: 'mond1.jpg',
+        backImage: 'mond1.jpg',
+        frontImage: 'mond2.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي KIAN "وجبة بنحرق / نفسي أوصلك الحرق" (مقاس عادي)',
+        titleEn: 'KIAN Double-Sided Graphic Hoodie (Regular Fit)',
+        descAr: 'هودي أسود بمقاس عادي؛ الضهر بجرافيك فني وعبارة "نفسي أوصلك الحرق"، والوجه بطباعة "وجبة بنحرق وجبة بنفوق" وعبارة "واخترنا نموت" على الكم.',
+        descEn: 'Black regular-fit hoodie with full back graphic artwork and front chest/sleeve print.',
+        price: 100,
+        colors: REGULAR_COLORS,
+        badgeAr: 'مقاس عادي • وجه وضهر',
+        badgeEn: 'Regular Fit • Front & Back'
+      },
+      {
+        id: 'prod-amr-diab-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261110-WA0014.jpg',
+        backImage: 'IMG-20261110-WA0014.jpg',
+        frontImage: 'IMG-20261110-WA0015.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي عمرو دياب "تملي معاك" (أوفر سايز وعادي)',
+        titleEn: 'Amr Diab "Tamally Maak" Hoodie (Oversized & Regular)',
+        descAr: 'هودي أسود بتصميم "تملي معاك" على الضهر وطباعة AMR DIAB على الصدر، متاح بقصات أوفر سايز وعادية.',
+        descEn: 'Black hoodie featuring "Tamally Maak" artwork on the back and AMR DIAB chest print, available in oversized and regular fits.',
+        price: 100,
+        colors: REGULAR_COLORS,
+        badgeAr: 'أوفر سايز وعادي • وجه وضهر',
+        badgeEn: 'Oversized & Regular • Front & Back'
+      },
+      {
+        id: 'prod-realmadrid-ronaldo7-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261112-WA0005.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي ريال مدريد RONALDO 7 (أوفر سايز وعادي)',
+        titleEn: 'Real Madrid RONALDO 7 Hoodie (Oversized & Regular)',
+        descAr: 'هودي أبيض بتصميم شعار ريال مدريد على الصدر وطباعة RONALDO 7 مع التاج على الضهر ولمسات كحلي وذهبي على الأكمام، متاح بقصات أوفر سايز وعادية.',
+        descEn: 'White hoodie featuring Real Madrid crest on the chest, RONALDO 7 crown artwork on the back, and navy/gold sleeve accents, available in oversized and regular fits.',
+        price: 110,
+        colors: OVERSIZED_COLORS,
+        badgeAr: 'أوفر سايز وعادي • وجه وضهر',
+        badgeEn: 'Oversized & Regular • Front & Back'
+      },
+      {
+        id: 'prod-fairuz-kifak-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        image: 'IMG-20261112-WA0030.jpg',
+        backImage: 'IMG-20261112-WA0030.jpg',
+        frontImage: 'IMG-20261112-WA0029_1.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي فيروز "كيفك إنت؟"',
+        titleEn: 'Fairuz "Kifak Inta?" Hoodie',
+        descAr: 'هودي ستريت وير بتصميم بورتريه فيروز وعبارة "كيفك إنت؟" على الضهر وطباعة "كيفك انت؟" على الصدر.',
+        descEn: 'Streetwear hoodie featuring Fairuz portrait and "Kifak Inta?" artwork on the back with chest print.',
+        price: 100,
+        colors: OVERSIZED_COLORS,
+        badgeAr: 'أوفر سايز • وجه وضهر',
+        badgeEn: 'Oversized • Front & Back'
+      },
+      {
+        id: 'prod-tommy-layalina-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261112-WA0059.jpg',
+        backImage: 'IMG-20261112-WA0059.jpg',
+        frontImage: 'IMG-20261112-WA0060.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي TOMMY "وخلصت ليالينا وسوا" (أوفر سايز وعادي)',
+        titleEn: 'TOMMY "Layalina" Hoodie (Oversized & Regular)',
+        descAr: 'هودي أسود بتصميم TOMMY وجرافيك مع العبارة على الضهر وطباعة "وخلصت ليالينا وسوا" على الصدر، متاح بقصات أوفر سايز وعادية.',
+        descEn: 'Black hoodie featuring TOMMY graphic artwork on the back and front chest typography, available in oversized and regular fits.',
+        price: 100,
+        colors: OVERSIZED_COLORS,
+        badgeAr: 'أوفر سايز وعادي • وجه وضهر',
+        badgeEn: 'Oversized & Regular • Front & Back'
+      },
+      {
+        id: 'prod-wegz-alhazz-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261112-WA0064_1.jpg',
+        backImage: 'IMG-20261112-WA0064_1.jpg',
+        frontImage: 'IMG-20261112-WA0063_1.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي ويجز "الحظ / بصحي الصبح والاقيني مشهور" (أوفر سايز وعادي)',
+        titleEn: 'Wegz "Al-Hazz" Hoodie (Oversized & Regular)',
+        descAr: 'هودي أسود بتصميم ويجز وجرافيك "الحظ" على الضهر وطباعة "بصحي الصبح والاقيني مشهور" على الصدر، متاح بقصات أوفر سايز وعادية.',
+        descEn: 'Black hoodie featuring Wegz "Al-Hazz" graphic artwork on the back and front chest typography, available in oversized and regular fits.',
+        price: 100,
+        colors: OVERSIZED_COLORS,
+        badgeAr: 'أوفر سايز وعادي • وجه وضهر',
+        badgeEn: 'Oversized & Regular • Front & Back'
+      },
+      {
+        id: 'prod-hmhas-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261112-WA0024_1.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي HIT ME HARD AND SOFT (أوفر سايز وعادي)',
+        titleEn: 'HIT ME HARD AND SOFT Hoodie (Oversized & Regular)',
+        descAr: 'هودي بتصميم جرافيك وعبارات على الضهر وطباعة HIT ME HARD AND SOFT على الصدر، متاح باللونين الأسود والأوف وايت وبقصات أوفر سايز وعادية.',
+        descEn: 'Graphic hoodie featuring back typography and artwork with HIT ME HARD AND SOFT chest print, available in black and off-white in oversized and regular fits.',
+        price: 120,
+        colors: [
+          { id: 'black', hex: '#121212', nameAr: 'أسود', nameEn: 'Black' },
+          { id: 'offwhite', hex: '#EAE5DC', nameAr: 'أوف وايت', nameEn: 'Off-White' }
+        ],
+        badgeAr: 'لونين • أوفر سايز وعادي',
+        badgeEn: '2 Colors • Oversized & Regular'
+      },
+      {
+        id: 'prod-billie-xxxtentacion-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261112-WA0027_1.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي BILLIE EILISH & XXXTENTACION (أوفر سايز وعادي)',
+        titleEn: 'BILLIE EILISH & XXXTENTACION Hoodie (Oversized & Regular)',
+        descAr: 'هودي بتصميم جرافيك وعبارات على الضهر وشعار على الصدر، متاح باللونين الأسود والأوف وايت وبقصات أوفر سايز وعادية.',
+        descEn: 'Graphic hoodie featuring back artwork and lyrics with chest emblem, available in black and off-white in oversized and regular fits.',
+        price: 120,
+        colors: [
+          { id: 'black', hex: '#121212', nameAr: 'أسود', nameEn: 'Black' },
+          { id: 'offwhite', hex: '#EAE5DC', nameAr: 'أوف وايت', nameEn: 'Off-White' }
+        ],
+        badgeAr: 'لونين • أوفر سايز وعادي',
+        badgeEn: '2 Colors • Oversized & Regular'
+      },
+      {
+        id: 'prod-bard-mesh-ateqny-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261112-WA0016.jpg',
+        backImage: 'IMG-20261112-WA0016.jpg',
+        frontImage: 'IMG-20261112-WA0018_1.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي "البرد مش عاتقني وإنتي عينيكي دفا" (أوفر سايز وعادي)',
+        titleEn: 'El Bard Mesh Ateqny Hoodie (Oversized & Regular)',
+        descAr: 'هودي بتصميم جرافيك وعبارات على الضهر وطباعة "البرد مش عاتقني وإنتي عينيكي دفا" على الصدر، متاح بقصات أوفر سايز وعادية.',
+        descEn: 'Graphic typography hoodie with back collage print and front chest Arabic script, available in oversized and regular fits.',
+        price: 100,
+        colors: OVERSIZED_COLORS,
+        badgeAr: 'أوفر سايز وعادي • وجه وضهر',
+        badgeEn: 'Oversized & Regular • Front & Back'
+      },
+      {
+        id: 'prod-amr-diab-tamally-maak-hoodie',
+        category: 'hoodies',
+        fitType: 'oversized',
+        fitOptions: ['oversized', 'regular'],
+        image: 'IMG-20261110-WA0016.jpg',
+        sizes: ['S', 'M', 'L', 'XL'],
+        titleAr: 'هودي عمرو دياب "تملي معاك" (أوفر سايز وعادي)',
+        titleEn: 'Amr Diab "Tamally Maak" Hoodie (Oversized & Regular)',
+        descAr: 'هودي بتصميم كلمات أغنية تملي معاك على الضهر وشعار AMR DIAB على الصدر، متاح بقصات أوفر سايز وعادية.',
+        descEn: 'Hoodie featuring Tamally Maak lyrics on the back and AMR DIAB emblem on the chest, available in oversized and regular fits.',
+        price: 100,
+        colors: OVERSIZED_COLORS,
+        badgeAr: 'أوفر سايز وعادي',
+        badgeEn: 'Oversized & Regular'
+      } 
+
+    ];
+    /**
+     * 3. BILINGUAL DICTIONARY (ARABIC RTL & ENGLISH LTR)
+     */
+    const I18N = {
+      ar: {
+        top_banner: '✨ شحن سريع لجميع مناطق المملكة | استخدم كود <span class="bg-gold text-obsidian px-2 py-0.5 rounded font-extrabold mx-1">KIAN10</span> لخصم 10% على أول طلب',
+        nav_home: 'الرئيسية',
+        nav_offers: 'العروض',
+        nav_products: 'المنتجات',
+        nav_custom: 'التصميم الخاص',
+        nav_cart: 'عربة التسوق',
+        nav_cart_short: 'العربة',
+        nav_account: 'حسابي / المكافآت',
+        hero_offers_pill: 'عروض إطلاق KIAN الحصرية — خصومات تصل إلى 30%',
+        hero_kicker: 'LUXURY STREETWEAR & CASUAL ESSENTIALS',
+        hero_title_1: 'ارتدِ الفخامة بطابع',
+        hero_title_2: 'كاجوال عصري   ',
+        hero_subtitle: 'في KIAN CLOTHING ندمج بين قصّات الستريت وير الجريئة وأجود أنواع القطن الثقيل، لنمنحك قطعاً تدوم وتلفت الأنظار في كل تفصيلة.',
+        hero_cta_shop: 'اتفرج علي الجديد دلوقتي ',
+        hero_cta_offers: 'شوف العروض',
+        hero_cta_custom: 'صمّم حتتك بنفسك',
+        fabric_badge: 'معايير الجودة في KIAN',
+        fabric_heading: 'خامات مختارة بعناية لتعيش معك',
+        fabric_desc: 'كل قطعة من KIAN تمر بفحص دقيق للنسيج والصبغة والخياطة لضمان ثبات اللون والراحة طوال اليوم.',
+        fab_1_t: 'قطن ثقيل 100% (400 GSM)',
+        fab_1_d: 'نسيج قطني فاخر مبطن و عالي الكثافة يحافظ على هيكل القصّة الأوفر سايز بدون انكماش أو ترهل بعد الغسيل.',
+        fab_2_t: 'ملمس ناعم وتهوية مثالية',
+        fab_2_d: 'معالجة خاصة للألياف تمنحك ملمساً داخلياً ناعماً على البشرة وتهوية مريحة تناسب أجواء المملكة.',
+        fab_3_t: 'طباعة وتطريز عالي الثبات',
+        fab_3_d: 'تقنيات طباعة حرارية بارزة وتطريز متقن لا يتشقق ولا يبهت مع الاستخدام المتكرر.',
+        fab_4_t: 'خياطة مزدوجة معززة',
+        fab_4_d: 'درزات مزدوجة عند الأكتاف والياقة والأكمام تضمن متانة فائقة ومظهراً احترافياً.',
+        offers_tag: 'عروض لفترة محدودة',
+        offers_title: 'عروض وباقات KIAN الحصرية',
+        offers_sub: 'وفّر أكثر مع الباقات المتكاملة والخصومات المباشرة بالريال السعودي',
+        prod_tag: 'تشكيلة 2026',
+        prod_title: 'منتجات KIAN CLOTHING',
+        cat_all: 'الكل',
+        cat_hoodies: 'هوديز',
+        cat_tshirts: 'تيشيرتات أوفر سايز',
+        cat_sets: 'أطقم وبناطيل',
+        custom_tag: 'KIAN BESPOKE STUDIO',
+        custom_title: 'صمّم حتّتك الخاصة على ذوقك',
+        custom_sub: 'اختر نوع القطعة، الفئة واللون، المقاس، ومكان الطباعة أو التطريز، وشاهد السعر الفوري وأضفها مباشرة للسلة.',
+        custom_preview_lbl: 'معاينة التصميم',
+        custom_est_price: 'التكلفة التقديرية',
+        custom_turnaround: 'تنفيذ خلال 3-5 أيام',
+        custom_type_lbl: 'نوع القطعة',
+        opt_hoodie: 'هودي ثقيل 400 GSM (120 ر.س)',
+        opt_tee: 'تيشيرت أوفر سايز (90 ر.س)',
+        opt_sweatshirt: 'سويتشيرت بدون قبعة (110 ر.س)',
+        custom_color_lbl: 'اللون والفئة (أوفر سايز / عادي)',
+        custom_size_lbl: 'المقاس',
+        prod_fit_lbl: 'القصّة',
+        fit_oversized: 'أوفر سايز',
+        fit_regular: 'عادي',
+        custom_place_lbl: 'مكان التصميم',
+        place_front: 'الصدر (أمامي)',
+        place_back: 'الظهر كامل (خلفي)',
+        place_both: 'أمامي + خلفي (+20 ر.س)',
+        custom_text_lbl: 'النص المطلوب طباعته أو وصف الرسمة',
+        custom_file_lbl: 'تحديد صورة التصميم (سيتم إرسالها كصورة في محادثة واتساب بعد تأكيد الطلب)',
+        custom_file_hint: '<i class="fa-brands fa-whatsapp me-1"></i> روابط واتساب لا ترفع الملفات تلقائياً؛ بعد إتمام الطلب سيظهر لك زر مباشر لإرسال صورة التصميم في المحادثة مع رقم طلبك.',
+        custom_add_btn: 'إضافة التصميم الخاص إلى العربة',
+        cart_tag: 'إتمام الطلب',
+        cart_title: 'عربة التسوق والدفع',
+        cart_items_heading: 'المنتجات المختارة',
+        cart_clear: 'إفراغ العربة',
+        coupon_heading: 'قسيمة الخصم (Promo Code)',
+        coupon_apply: 'تطبيق',
+        points_avail_lbl: 'رصيد نقاط المكافآت المتاح:',
+        points_unit: 'نقطة',
+        points_redeem_btn: 'استبدال النقاط',
+        sum_subtotal: 'المجموع الفرعي',
+        sum_shipping: 'رسوم التوصيل',
+        sum_discount: 'الخصم (قسيمة + نقاط)',
+        sum_total: 'الإجمالي النهائي',
+        earn_points_note: 'ستحصل على 1 نقطة مكافآت مقابل كل 1 ريال تنفقه عند تسجيل الدخول!',
+        checkout_heading: 'بيانات الشحن وطريقة الدفع',
+        chk_name: 'الاسم الكامل *',
+        chk_phone: 'رقم الجوال (واتساب) *',
+        chk_city: 'المدينة *',
+        chk_address: 'الحي والشارع *',
+        pay_method_title: 'اختر طريقة الدفع *',
+        pay_cod: 'الدفع عند الاستلام',
+        pay_cod_sub: 'ادفع نقداً أو شبكة عند استلام طلبك',
+        pay_bank: 'تحويل بنكي',
+        pay_bank_sub: 'تحويل مباشر لحساب المتجر',
+        bank_box_title: 'بيانات التحويل البنكي (مصرف الراجحي):',
+        bank_acc_name: 'اسم المستفيد:',
+        copy_iban: 'نسخ الآيبان',
+        bank_note: 'يرجى إرفاق صورة إيصال التحويل في محادثة واتساب بعد تأكيد الطلب.',
+        confirm_order_btn: 'تأكيد الطلب وإرساله',
+        footer_copy: '© 2026 KIAN CLOTHING. جميع الحقوق محفوظة — صُمم بشغف لعشاق الستريت وير.',
+        currency: 'ر.س',
+        add_to_cart: 'أضف للعربة',
+        empty_cart: 'عربة التسوق فارغة حالياً. تصفح المنتجات أو العروض لإضافة قطعك!',
+        auth_title: 'نادي مكافآت KIAN',
+        auth_sub: 'سجّل الآن واحصل على 100 نقطة ترحيبية فورية!',
+        tab_register: 'حساب جديد (+100 نقطة)',
+        tab_login: 'تسجيل الدخول',
+        auth_name: 'الاسم',
+        auth_phone: 'رقم الجوال',
+        auth_pass: 'كلمة المرور',
+        btn_create_acc: 'إنشاء الحساب واستلام 100 نقطة',
+        btn_login: 'دخول',
+        profile_pts_lbl: 'رصيد مكافآتك الحالي',
+        profile_pts_rule: 'كل 10 نقاط = 1 ريال خصم عند الدفع',
+        btn_logout: 'تسجيل الخروج',
+        order_done_title: 'تم تسجيل طلبك بنجاح!',
+        order_done_desc: 'شكراً لثقتك بـ KIAN CLOTHING. اضغط على الزر أدناه لإرسال تفاصيل فاتورتك مباشرة عبر واتساب لتأكيد الشحن الفوري.',
+        custom_artwork_modal_note: '<strong class="block text-amber-300 mb-1"><i class="fa-solid fa-image me-1"></i> تنبيه بخصوص صورة التصميم الخاص:</strong> بعد فتح محادثة واتساب، يرجى إرفاق صورة التصميم من جهازك مباشرة في الشات مع ذكر رقم الطلب حتى نتمكن من معاينتها وتنفيذها بدقة.',
+        send_wa_btn: 'إرسال الطلب عبر واتساب',
+        close_btn: 'إغلاق'
+      },
+      en: {
+        top_banner: '✨ Fast Shipping Across Saudi Arabia | Use Code <span class="bg-gold text-obsidian px-2 py-0.5 rounded font-extrabold mx-1">KIAN10</span> for 10% OFF',
+        nav_home: 'Home',
+        nav_offers: 'Offers',
+        nav_products: 'Products',
+        nav_custom: 'Custom Design',
+        nav_cart: 'Cart',
+        nav_cart_short: 'Cart',
+        nav_account: 'Account / Rewards',
+        hero_offers_pill: 'Exclusive KIAN Launch Offers — Up to 30% OFF',
+        hero_kicker: 'LUXURY STREETWEAR & CASUAL ESSENTIALS',
+        hero_title_1: 'Wear Luxury With ',
+        hero_title_2: 'Modern Street Edge',
+        hero_subtitle: 'At KIAN CLOTHING, we fuse bold streetwear silhouettes with heavyweight 400 GSM cotton to craft essentials built to last.',
+        hero_cta_shop: 'Shop Collection',
+        hero_cta_offers: 'Explore Offers',
+        hero_cta_custom: 'Design Your Own',
+        fabric_badge: 'KIAN QUALITY STANDARDS',
+        fabric_heading: 'Engineered Fabrics Built to Endure',
+        fabric_desc: 'Every KIAN garment undergoes strict fabric, dye, and stitching inspection for lasting color and all-day comfort.',
+        fab_1_t: '100% Heavy Cotton (400 GSM)',
+        fab_1_d: 'High-density luxury cotton that holds its structured oversized drape without shrinking after wash.',
+        fab_2_t: 'Soft Touch & Breathable',
+        fab_2_d: 'Specially treated fibers deliver a smooth inner feel and optimal airflow for daily wear.',
+        fab_3_t: 'High-Durability Prints & Embroidery',
+        fab_3_d: 'Raised puff prints and precision embroidery designed never to crack or fade.',
+        fab_4_t: 'Reinforced Double Stitching',
+        fab_4_d: 'Double-needle seams across shoulders, collar, and cuffs ensure superior longevity.',
+        offers_tag: 'LIMITED-TIME DEALS',
+        offers_title: 'Exclusive KIAN Offers & Bundles',
+        offers_sub: 'Save more with curated streetwear packs in Saudi Riyals (SAR)',
+        prod_tag: '2026 DROP',
+        prod_title: 'KIAN CLOTHING Collection',
+        cat_all: 'All',
+        cat_hoodies: 'Hoodies',
+        cat_tshirts: 'Oversized Tees',
+        cat_sets: 'Sets & Pants',
+        custom_tag: 'KIAN BESPOKE STUDIO',
+        custom_title: 'Create Your Custom Piece',
+        custom_sub: 'Choose your garment, fit & color, size, and print placement with instant SAR pricing.',
+        custom_preview_lbl: 'Live Preview',
+        custom_est_price: 'Estimated Price',
+        custom_turnaround: 'Ready in 3–5 Days',
+        custom_type_lbl: 'Garment Type',
+        opt_hoodie: 'Heavy Hoodie 400 GSM (120 SAR)',
+        opt_tee: 'Oversized Tee (90 SAR)',
+        opt_sweatshirt: 'Crewneck Sweatshirt (110 SAR)',
+        custom_color_lbl: 'Color & Fit (Oversized / Regular)',
+        custom_size_lbl: 'Size',
+        prod_fit_lbl: 'Fit',
+        fit_oversized: 'Oversized',
+        fit_regular: 'Regular',
+        custom_place_lbl: 'Print Placement',
+        place_front: 'Chest (Front)',
+        place_back: 'Full Back',
+        place_both: 'Front + Back (+20 SAR)',
+        custom_text_lbl: 'Custom Text or Graphic Description',
+        custom_file_lbl: 'Select Design Image (Attach directly as a photo in WhatsApp after order confirmation)',
+        custom_file_hint: '<i class="fa-brands fa-whatsapp me-1"></i> WhatsApp links cannot upload files automatically; after placing the order, attach your artwork image directly in the WhatsApp chat with your order ID.',
+        custom_add_btn: 'Add Custom Piece to Cart',
+        cart_tag: 'CHECKOUT',
+        cart_title: 'Shopping Cart & Payment',
+        cart_items_heading: 'Selected Items',
+        cart_clear: 'Clear Cart',
+        coupon_heading: 'Promo / Coupon Code',
+        coupon_apply: 'Apply',
+        points_avail_lbl: 'Available Loyalty Points:',
+        points_unit: 'pts',
+        points_redeem_btn: 'Redeem Points',
+        sum_subtotal: 'Subtotal',
+        sum_shipping: 'Delivery Fee',
+        sum_discount: 'Discount (Coupon + Points)',
+        sum_total: 'Grand Total',
+        earn_points_note: 'Earn 1 Loyalty Point for every 1 SAR spent when logged in!',
+        checkout_heading: 'Shipping & Payment Method',
+        chk_name: 'Full Name *',
+        chk_phone: 'Mobile Number (WhatsApp) *',
+        chk_city: 'City *',
+        chk_address: 'District & Street *',
+        pay_method_title: 'Select Payment Method *',
+        pay_cod: 'Cash on Delivery',
+        pay_cod_sub: 'Pay cash or POS upon delivery',
+        pay_bank: 'Bank Transfer',
+        pay_bank_sub: 'Direct transfer to store account',
+        bank_box_title: 'Bank Transfer Details (Al Rajhi Bank):',
+        bank_acc_name: 'Account Holder:',
+        copy_iban: 'Copy IBAN',
+        bank_note: 'Please share the transfer receipt on WhatsApp after confirming your order.',
+        confirm_order_btn: 'Confirm & Place Order',
+        footer_copy: '© 2026 KIAN CLOTHING. All Rights Reserved — Crafted for Streetwear Enthusiasts.',
+        currency: 'SAR',
+        add_to_cart: 'Add to Cart',
+        empty_cart: 'Your cart is currently empty. Explore products or offers to add items!',
+        auth_title: 'KIAN Rewards Club',
+        auth_sub: 'Sign up now and receive 100 instant welcome points!',
+        tab_register: 'Sign Up (+100 pts)',
+        tab_login: 'Login',
+        auth_name: 'Full Name',
+        auth_phone: 'Mobile Number',
+        auth_pass: 'Password',
+        btn_create_acc: 'Create Account & Claim 100 Pts',
+        btn_login: 'Sign In',
+        profile_pts_lbl: 'Your Loyalty Balance',
+        profile_pts_rule: 'Every 10 pts = 1 SAR discount at checkout',
+        btn_logout: 'Sign Out',
+        order_done_title: 'Order Placed Successfully!',
+        order_done_desc: 'Thank you for choosing KIAN CLOTHING. Click below to send your formatted invoice directly via WhatsApp for instant dispatch.',
+        custom_artwork_modal_note: '<strong class="block text-amber-300 mb-1"><i class="fa-solid fa-image me-1"></i> Custom Artwork Reminder:</strong> Once WhatsApp opens, please attach your design image directly in the chat along with your order ID so we can review and produce it accurately.',
+        send_wa_btn: 'Send Order via WhatsApp',
+        close_btn: 'Close'
+      }
+    };
+
+    /**
+     * 4. APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+     */
+    let currentLang = localStorage.getItem('kian_lang') || 'ar';
+    let currentCategory = 'all';
+    let selectedCustomSize = 'M';
+    let selectedProductSizes = {};
+    let selectedProductColors = {};
+    let selectedProductFits = {};
+    let cart = JSON.parse(localStorage.getItem('kian_cart')) || [];
+    let appliedCoupon = null;
+    let redeemPointsActive = false;
+    let currentUser = JSON.parse(localStorage.getItem('kian_current_user')) || null;
+
+    /**
+     * 5. INITIALIZATION
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('ibanText').textContent = STORE_CONFIG.iban;
+      document.getElementById('displayBankName').textContent = STORE_CONFIG.accountHolder;
+      applyLanguage(currentLang);
+      renderOffers();
+      renderProducts();
+      renderCart();
+      updateUserUI();
+      updateCustomPreview();
+    });
+
+    /**
+     * 6. LANGUAGE SWITCHING (ARABIC RTL <-> ENGLISH LTR)
+     */
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('kian_lang', currentLang);
+      applyLanguage(currentLang);
+      renderOffers();
+      renderProducts();
+      renderCart();
+      updateUserUI();
+      updateCustomPreview();
+    }
+
+    function applyLanguage(lang) {
+      const htmlEl = document.documentElement;
+      const bodyEl = document.body;
+      htmlEl.lang = lang;
+      htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      if (lang === 'ar') {
+        bodyEl.classList.remove('font-english');
+        bodyEl.classList.add('font-arabic');
+        document.getElementById('langLabel').textContent = 'EN';
+      } else {
+        bodyEl.classList.remove('font-arabic');
+        bodyEl.classList.add('font-english');
+        document.getElementById('langLabel').textContent = 'عربي';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) {
+          el.innerHTML = I18N[lang][key];
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    /**
+     * 7. RENDER OFFERS & PRODUCTS
+     */
+    function renderOffers() {
+      const grid = document.getElementById('offersGrid');
+      const isAr = currentLang === 'ar';
+
+      grid.innerHTML = OFFERS_DATA.map(offer => `
+        <div class="bg-surface/95 border border-gold/35 hover:border-gold rounded-3xl p-6 flex flex-col justify-between transition duration-300 shadow-xl relative overflow-hidden group">
+          <div class="absolute top-4 end-4 bg-gold text-obsidian text-xs font-black px-3 py-1 rounded-full">
+            ${isAr ? offer.badgeAr : offer.badgeEn}
+          </div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+              <i class="fa-solid ${offer.icon}"></i>
+            </div>
+            <h3 class="text-xl font-black text-white mb-2">${isAr ? offer.titleAr : offer.titleEn}</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">${isAr ? offer.descAr : offer.descEn}</p>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-3 mb-4">
+              <span class="text-2xl font-black text-gold">${offer.price} ${I18N[currentLang].currency}</span>
+              <span class="text-sm text-zinc-500 line-through">${offer.oldPrice} ${I18N[currentLang].currency}</span>
+            </div>
+            <button type="button" onclick="addOfferToCart('${offer.id}')" class="gold-btn w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cart-plus"></i>
+              <span>${I18N[currentLang].add_to_cart}</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = 'cat-btn active px-4 py-2.5 rounded-xl text-sm font-extrabold bg-gold text-obsidian transition';
+        } else {
+          btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-surface text-zinc-300 border border-white/10 hover:border-gold/50 transition';
+        }
+      });
+      renderProducts();
+    }
+
+    function selectProductSize(prodId, size) {
+      selectedProductSizes[prodId] = size;
+      renderProducts();
+    }
+
+    function selectProductColor(prodId, colorId) {
+      selectedProductColors[prodId] = colorId;
+      renderProducts();
+    }
+
+    function selectProductFit(prodId, fit) {
+      selectedProductFits[prodId] = fit;
+      const prod = PRODUCTS_DATA.find(p => p.id === prodId);
+      if (prod) {
+        const targetColors = fit === 'oversized' ? OVERSIZED_COLORS : REGULAR_COLORS;
+        const currentColorId = selectedProductColors[prodId];
+        if (!targetColors.some(c => c.id === currentColorId)) {
+          selectedProductColors[prodId] = targetColors[0].id;
+        }
+      }
+      renderProducts();
+    }
+
+    function toggleCardSide(btn, frontSrc, backSrc) {
+      const container = btn.parentElement;
+      const img = container.querySelector('img');
+      if (!img) return;
+      const isAr = currentLang === 'ar';
+      const showingFront = img.getAttribute('data-side') === 'front';
+
+      if (showingFront) {
+        img.src = backSrc;
+        img.setAttribute('data-side', 'back');
+        btn.textContent = isAr ? 'الوجه' : 'Front';
+      } else {
+        img.src = frontSrc;
+        img.setAttribute('data-side', 'front');
+        btn.textContent = isAr ? 'الضهر' : 'Back';
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+
+      const isAr = currentLang === 'ar';
+      const filtered = currentCategory === 'all'
+        ? PRODUCTS_DATA
+        : PRODUCTS_DATA.filter(p => p.category === currentCategory);
+
+      grid.innerHTML = filtered.map(prod => {
+        const defaultColors = Array.isArray(prod.colors) && prod.colors.length ? prod.colors : REGULAR_COLORS;
+        const sizesList = Array.isArray(prod.sizes) && prod.sizes.length ? prod.sizes : ['S', 'M', 'L', 'XL'];
+        const fitOptionsList = Array.isArray(prod.fitOptions) && prod.fitOptions.length > 1 ? prod.fitOptions : null;
+        const activeFit = selectedProductFits[prod.id] || (fitOptionsList ? fitOptionsList[0] : (prod.fitType || 'regular'));
+        const colorsList = fitOptionsList
+          ? (activeFit === 'oversized' ? OVERSIZED_COLORS : REGULAR_COLORS)
+          : defaultColors;
+        const activeSize = selectedProductSizes[prod.id] || sizesList[1] || sizesList[0];
+        const activeColorObj = colorsList.find(c => c.id === selectedProductColors[prod.id]) || colorsList[0];
+        const activeColorName = isAr ? activeColorObj.nameAr : activeColorObj.nameEn;
+        const badgeText = isAr ? prod.badgeAr : prod.badgeEn;
+        const textFill = (activeColorObj.hex === '#EAE5DC' || activeColorObj.hex === '#F4F4F5') ? '#0A0A0A' : '#C0C0C0';
+        const hasTwoSides = prod.frontImage && prod.backImage && prod.frontImage !== prod.backImage;
+
+        return `
+          <div class="bg-surface border border-white/10 hover:border-gold/50 rounded-3xl overflow-hidden flex flex-col justify-between transition duration-300 group">
+            <!-- Stylized Apparel Visual Header -->
+            <div class="relative h-64 bg-gradient-to-b from-[#1E1E22] to-[#111113] flex items-center justify-center p-4 border-b border-white/5 overflow-hidden">
+              ${badgeText ? `<span class="absolute top-4 start-4 z-10 bg-obsidian/90 border border-gold/50 text-gold text-[11px] font-extrabold px-3 py-1 rounded-full">${badgeText}</span>` : ''}
+
+              ${(prod.image || prod.frontImage) ? `
+                ${hasTwoSides ? `
+                  <button
+                    type="button"
+                    onclick="toggleCardSide(this, '${prod.frontImage}', '${prod.backImage}')"
+                    class="absolute top-4 end-4 z-10 px-2.5 py-1 rounded-lg bg-obsidian/90 hover:bg-gold hover:text-obsidian border border-gold/40 text-gold text-[11px] font-extrabold transition"
+                  >
+                    ${isAr ? 'الوجه' : 'Front'}
+                  </button>
+                ` : ''}
+                <img
+                  src="${prod.backImage || prod.image}"
+                  data-side="back"
+                  alt="${isAr ? prod.titleAr : prod.titleEn}"
+                  class="w-full h-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <svg viewBox="0 0 200 200" class="hidden w-40 h-40 drop-shadow-[0_14px_20px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300">
+                  <path d="M52 36 L78 26 C88 38, 112 38, 122 26 L148 36 L180 74 L158 92 L144 76 L144 174 L56 174 L56 76 L42 92 L20 74 Z" fill="${activeColorObj.hex}" stroke="#C0C0C0" stroke-width="2"/>
+                  <text x="100" y="96" text-anchor="middle" fill="${textFill}" font-size="12" font-weight="900" letter-spacing="3" font-family="Plus Jakarta Sans, sans-serif">KIAN</text>
+                </svg>
+              ` : `
+                <svg viewBox="0 0 200 200" class="w-40 h-40 drop-shadow-[0_14px_20px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300">
+                  <path d="M52 36 L78 26 C88 38, 112 38, 122 26 L148 36 L180 74 L158 92 L144 76 L144 174 L56 174 L56 76 L42 92 L20 74 Z" fill="${activeColorObj.hex}" stroke="#C0C0C0" stroke-width="2"/>
+                  <text x="100" y="96" text-anchor="middle" fill="${textFill}" font-size="12" font-weight="900" letter-spacing="3" font-family="Plus Jakarta Sans, sans-serif">KIAN</text>
+                </svg>
+              `}
+            </div>
+
+            <!-- Product Body -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-black text-white mb-1.5">${isAr ? prod.titleAr : prod.titleEn}</h3>
+                <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-4">${isAr ? prod.descAr : prod.descEn}</p>
+              </div>
+
+              <div class="space-y-3.5">
+                ${fitOptionsList ? `
+                  <!-- Fit Selector (Oversized / Regular) -->
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-zinc-400 font-bold">${I18N[currentLang].prod_fit_lbl}:</span>
+                    <div class="flex gap-1.5">
+                      ${fitOptionsList.map(fitKey => {
+                        const fitLabel = fitKey === 'oversized' ? I18N[currentLang].fit_oversized : I18N[currentLang].fit_regular;
+                        return `
+                          <button
+                            type="button"
+                            onclick="selectProductFit('${prod.id}', '${fitKey}')"
+                            class="px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition ${activeFit === fitKey ? 'bg-gold text-obsidian' : 'bg-obsidian text-zinc-400 border border-white/10 hover:border-gold/40'}"
+                          >${fitLabel}</button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- Color Selector -->
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs text-zinc-400 font-bold">
+                    ${isAr ? 'اللون' : 'Color'}: <strong class="text-white">${activeColorName}</strong>
+                  </span>
+                  <div class="flex items-center gap-2.5">
+                    ${colorsList.map(c => {
+                      const cName = isAr ? c.nameAr : c.nameEn;
+                      const isSelected = c.id === activeColorObj.id;
+                      return `
+                        <button
+                          type="button"
+                          onclick="selectProductColor('${prod.id}', '${c.id}')"
+                          title="${cName}"
+                          aria-label="${cName}"
+                          class="w-6 h-6 rounded-full cursor-pointer transition-transform ${isSelected ? 'ring-2 ring-gold ring-offset-2 ring-offset-surface scale-110' : 'border border-white/30 opacity-85 hover:opacity-100'}"
+                          style="background-color: ${c.hex};"
+                        ></button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Size Selector -->
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-zinc-400 font-bold">${I18N[currentLang].custom_size_lbl}:</span>
+                  <div class="flex gap-1.5">
+                    ${sizesList.map(sz => `
+                      <button
+                        type="button"
+                        onclick="selectProductSize('${prod.id}', '${sz}')"
+                        class="w-8 h-8 rounded-lg text-xs font-extrabold cursor-pointer transition ${activeSize === sz ? 'bg-gold text-obsidian' : 'bg-obsidian text-zinc-400 border border-white/10 hover:border-gold/40'}"
+                      >${sz}</button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Price & Add Button -->
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                  <span class="text-xl font-black text-gold">${prod.price} <span class="text-xs font-bold">${I18N[currentLang].currency}</span></span>
+                  <button type="button" onclick="addProductToCart('${prod.id}')" class="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>${I18N[currentLang].add_to_cart}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 8. CUSTOM DESIGN STUDIO LOGIC
+     */
+    function selectCustomSize(size) {
+      selectedCustomSize = size;
+      document.querySelectorAll('.csize-btn').forEach(btn => {
+        if (btn.textContent === size) {
+          btn.className = 'csize-btn py-2.5 rounded-xl border border-gold bg-gold text-sm font-extrabold text-obsidian';
+        } else {
+          btn.className = 'csize-btn py-2.5 rounded-xl border border-white/15 bg-obsidian text-sm font-extrabold text-zinc-300';
+        }
+      });
+      updateCustomPreview();
+    }
+
+    function updateCustomPreview() {
+      const typeSelect = document.getElementById('customType');
+      const colorSelect = document.getElementById('customColor');
+      const placeSelect = document.getElementById('customPlacement');
+      const customText = document.getElementById('customTextInput').value.trim();
+
+      const basePrice = parseInt(typeSelect.options[typeSelect.selectedIndex].getAttribute('data-price'), 10);
+      const extraPrice = parseInt(placeSelect.options[placeSelect.selectedIndex].getAttribute('data-extra'), 10);
+      const totalCustomPrice = basePrice + extraPrice;
+
+      document.getElementById('customPriceDisplay').textContent = totalCustomPrice;
+
+      const selectedColorOpt = colorSelect.options[colorSelect.selectedIndex];
+      const hexColor = colorSelect.value;
+      const fitLabel = currentLang === 'ar'
+        ? selectedColorOpt.getAttribute('data-fit-ar')
+        : selectedColorOpt.getAttribute('data-fit-en');
+      const colorLabel = currentLang === 'ar'
+        ? selectedColorOpt.getAttribute('data-name-ar')
+        : selectedColorOpt.getAttribute('data-name-en');
+
+      // Update SVG preview colors & hood
+      document.getElementById('garmentShape').setAttribute('fill', hexColor);
+      const hoodEl = document.getElementById('hoodDetail');
+      if (typeSelect.value === 'hoodie') {
+        hoodEl.style.display = 'block';
+        hoodEl.setAttribute('fill', hexColor);
+      } else {
+        hoodEl.style.display = 'none';
+      }
+
+      // Update Preview Text
+      const textEl = document.getElementById('previewCustomText');
+      textEl.textContent = customText ? customText.toUpperCase() : 'KIAN CUSTOM';
+      textEl.setAttribute('fill', (hexColor === '#EAE5DC' || hexColor === '#F4F4F5') ? '#0A0A0A' : '#C0C0C0');
+
+      document.getElementById('previewBadge').textContent = `${typeSelect.value.toUpperCase()} • ${fitLabel} • ${colorLabel} • ${selectedCustomSize}`;
+    }
+
+    function addCustomDesignToCart() {
+      const typeSelect = document.getElementById('customType');
+      const colorSelect = document.getElementById('customColor');
+      const placeSelect = document.getElementById('customPlacement');
+      const customText = document.getElementById('customTextInput').value.trim() || 'شعار KIAN مخصص';
+      const fileInput = document.getElementById('customFileInput');
+      const hasArtwork = fileInput.files.length > 0;
+
+      const basePrice = parseInt(typeSelect.options[typeSelect.selectedIndex].getAttribute('data-price'), 10);
+      const extraPrice = parseInt(placeSelect.options[placeSelect.selectedIndex].getAttribute('data-extra'), 10);
+      const selectedColorOpt = colorSelect.options[colorSelect.selectedIndex];
+      const colorName = selectedColorOpt.getAttribute(currentLang === 'ar' ? 'data-name-ar' : 'data-name-en');
+      const fitName = selectedColorOpt.getAttribute(currentLang === 'ar' ? 'data-fit-ar' : 'data-fit-en');
+      const artworkNote = hasArtwork
+        ? (currentLang === 'ar' ? 'إرسال صورة التصميم في شات واتساب' : 'Attach artwork image in WhatsApp chat')
+        : '';
+
+      const item = {
+        uid: 'custom-' + Date.now(),
+        isCustom: true,
+        requiresArtwork: hasArtwork,
+        titleAr: `تصميم خاص (${typeSelect.value}) - ${fitName} - ${colorName}`,
+        titleEn: `Custom ${typeSelect.value.toUpperCase()} - ${fitName} - ${colorName}`,
+        size: selectedCustomSize,
+        note: [fitName, colorName, placeSelect.value, `"${customText}"`, artworkNote].filter(Boolean).join(' | '),
+        price: basePrice + extraPrice,
+        qty: 1
+      };
+
+      cart.push(item);
+      saveAndRenderCart();
+      showToast(currentLang === 'ar' ? `تمت إضافة تصميمك الخاص (${fitName} - ${colorName}) للعربة!` : `Custom design (${fitName} - ${colorName}) added to cart!`);
+    }
+
+    /**
+     * 9. CART, PROMO CODES & LOYALTY POINTS
+     */
+    function addProductToCart(prodId) {
+      const prod = PRODUCTS_DATA.find(p => p.id === prodId);
+      if (!prod) return;
+
+      const defaultColors = Array.isArray(prod.colors) && prod.colors.length ? prod.colors : REGULAR_COLORS;
+      const sizesList = Array.isArray(prod.sizes) && prod.sizes.length ? prod.sizes : ['S', 'M', 'L', 'XL'];
+      const fitOptionsList = Array.isArray(prod.fitOptions) && prod.fitOptions.length > 1 ? prod.fitOptions : null;
+      const activeFit = fitOptionsList ? (selectedProductFits[prodId] || fitOptionsList[0]) : null;
+      const colorsList = fitOptionsList
+        ? (activeFit === 'oversized' ? OVERSIZED_COLORS : REGULAR_COLORS)
+        : defaultColors;
+      const size = selectedProductSizes[prodId] || sizesList[1] || sizesList[0];
+      const activeColorObj = colorsList.find(c => c.id === selectedProductColors[prodId]) || colorsList[0];
+      const isAr = currentLang === 'ar';
+      const colorName = isAr ? activeColorObj.nameAr : activeColorObj.nameEn;
+      const fitLabel = activeFit
+        ? (activeFit === 'oversized' ? I18N[currentLang].fit_oversized : I18N[currentLang].fit_regular)
+        : '';
+      const noteText = [fitLabel, colorName].filter(Boolean).join(' • ');
+      const uid = `${prodId}-${size}-${activeColorObj.id}${activeFit ? `-${activeFit}` : ''}`;
+      const existing = cart.find(c => c.uid === uid);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          uid: uid,
+          prodId: prod.id,
+          titleAr: prod.titleAr,
+          titleEn: prod.titleEn,
+          size: size,
+          color: colorName,
+          fit: fitLabel,
+          note: noteText,
+          price: prod.price,
+          qty: 1
+        });
+      }
+
+      saveAndRenderCart();
+      showToast(isAr ? `تمت إضافة "${prod.titleAr}" (${noteText} - ${size}) للعربة` : `Added "${prod.titleEn}" (${noteText} - ${size}) to cart`);
+    }
+
+    function addOfferToCart(offerId) {
+      const offer = OFFERS_DATA.find(o => o.id === offerId);
+      if (!offer) return;
+      const existing = cart.find(c => c.prodId === offerId);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          uid: offerId,
+          prodId: offerId,
+          titleAr: offer.titleAr,
+          titleEn: offer.titleEn,
+          size: 'L (Bundle)',
+          note: '',
+          price: offer.price,
+          qty: 1
+        });
+      }
+
+      saveAndRenderCart();
+      showToast(currentLang === 'ar' ? `تمت إضافة العرض "${offer.titleAr}" للعربة` : `Offer "${offer.titleEn}" added to cart`);
+    }
+
+    function updateQty(uid, delta) {
+      const item = cart.find(c => c.uid === uid);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.uid !== uid);
+      }
+      saveAndRenderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      appliedCoupon = null;
+      redeemPointsActive = false;
+      saveAndRenderCart();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const feedback = document.getElementById('couponFeedback');
+      feedback.classList.remove('hidden');
+
+      if (STORE_CONFIG.promoCodes[code]) {
+        appliedCoupon = { code, ...STORE_CONFIG.promoCodes[code] };
+        feedback.className = 'text-xs mt-2 text-emerald-400 font-bold';
+        feedback.textContent = currentLang === 'ar'
+          ? `✓ تم تفعيل كود الخصم (${code}) بنجاح!`
+          : `✓ Promo code (${code}) applied successfully!`;
+      } else {
+        appliedCoupon = null;
+        feedback.className = 'text-xs mt-2 text-red-400 font-bold';
+        feedback.textContent = currentLang === 'ar'
+          ? '✕ كود الخصم غير صالح. جرب KIAN10 أو KIAN20'
+          : '✕ Invalid promo code. Try KIAN10 or KIAN20';
+      }
+      renderCart();
+    }
+
+    function toggleRedeemPoints() {
+      if (!currentUser || currentUser.points < 10) return;
+      redeemPointsActive = !redeemPointsActive;
+      renderCart();
+    }
+
+    function calculateTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= STORE_CONFIG.freeShippingThreshold ? 0 : STORE_CONFIG.shippingFee);
+
+      let discount = 0;
+      if (appliedCoupon && subtotal > 0) {
+        discount += appliedCoupon.type === 'percent'
+          ? Math.round(subtotal * (appliedCoupon.value / 100))
+          : appliedCoupon.value;
+      }
+
+      let pointsUsed = 0;
+      if (redeemPointsActive && currentUser && subtotal > discount) {
+        const maxSarFromPoints = Math.floor(currentUser.points / 10);
+        const applicableSar = Math.min(maxSarFromPoints, subtotal - discount);
+        discount += applicableSar;
+        pointsUsed = applicableSar * 10;
+      }
+
+      const total = Math.max(0, subtotal + shipping - discount);
+      return { subtotal, shipping, discount, total, pointsUsed };
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem('kian_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalCount;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-zinc-400 text-sm text-center py-8">${I18N[currentLang].empty_cart}</p>`;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-obsidian border border-white/10 p-4 rounded-2xl">
+            <div class="min-w-0 flex-1">
+              <h4 class="text-sm font-extrabold text-white truncate">${currentLang === 'ar' ? item.titleAr : item.titleEn}</h4>
+              <p class="text-xs text-zinc-400 mt-0.5">
+                <span class="text-gold font-bold">${item.size}</span>
+                ${item.note ? ` • <span class="text-zinc-300">${item.note}</span>` : ''}
+              </p>
+              <span class="block text-sm font-black text-gold mt-1">${item.price * item.qty} ${I18N[currentLang].currency}</span>
+            </div>
+
+            <div class="flex items-center gap-2 bg-surface px-2.5 py-1.5 rounded-xl border border-white/10">
+              <button type="button" onclick="updateQty('${item.uid}', -1)" class="w-6 h-6 rounded-lg bg-obsidian text-white hover:text-gold font-bold">-</button>
+              <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="updateQty('${item.uid}', 1)" class="w-6 h-6 rounded-lg bg-obsidian text-white hover:text-gold font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { subtotal, shipping, discount, total } = calculateTotals();
+      document.getElementById('subtotalVal').textContent = subtotal;
+      document.getElementById('shippingVal').innerHTML = shipping === 0 && subtotal > 0
+        ? `<span class="text-emerald-400">${currentLang === 'ar' ? 'مجاني' : 'FREE'}</span>`
+        : `${shipping} ${I18N[currentLang].currency}`;
+
+      const discountRow = document.getElementById('discountRow');
+      if (discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('discountVal').textContent = discount;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      document.getElementById('totalVal').textContent = total;
+    }
+
+    /**
+     * 10. PAYMENT METHOD SWITCHER & COPY IBAN
+     */
+    function handlePaymentMethodChange(method) {
+      document.querySelectorAll('.pay-option').forEach(label => {
+        const input = label.querySelector('input');
+        if (input.checked) {
+          label.className = 'pay-option cursor-pointer border border-gold bg-gold/10 rounded-2xl p-4 flex items-center gap-3 transition';
+        } else {
+          label.className = 'pay-option cursor-pointer border border-white/15 bg-obsidian rounded-2xl p-4 flex items-center gap-3 transition hover:border-gold/50';
+        }
+      });
+
+      const bankBox = document.getElementById('bankDetailsBox');
+      bankBox.classList.toggle('hidden', method !== 'bank');
+    }
+
+    function copyIban() {
+      const iban = STORE_CONFIG.iban;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(iban).catch(() => {});
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = iban;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      showToast(currentLang === 'ar' ? 'تم نسخ رقم الآيبان بنجاح!' : 'IBAN copied to clipboard!');
+    }
+
+    /**
+     * 11. USER ACCOUNTS & LOYALTY REWARDS SYSTEM
+     */
+    function openAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateUserUI();
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const isReg = tab === 'register';
+      document.getElementById('registerForm').classList.toggle('hidden', !isReg);
+      document.getElementById('loginForm').classList.toggle('hidden', isReg);
+      document.getElementById('tabRegister').className = isReg
+        ? 'py-2 rounded-lg bg-gold text-obsidian text-xs font-extrabold'
+        : 'py-2 rounded-lg text-zinc-400 text-xs font-bold';
+      document.getElementById('tabLogin').className = !isReg
+        ? 'py-2 rounded-lg bg-gold text-obsidian text-xs font-extrabold'
+        : 'py-2 rounded-lg text-zinc-400 text-xs font-bold';
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const pass = document.getElementById('regPass').value;
+
+      const users = JSON.parse(localStorage.getItem('kian_users_db')) || [];
+      if (users.some(u => u.phone === phone)) {
+        showToast(currentLang === 'ar' ? 'رقم الجوال مسجل مسبقاً، قم بتسجيل الدخول' : 'Phone already registered, please login');
+        switchAuthTab('login');
+        return;
+      }
+
+      const newUser = { name, phone, pass, points: 100 };
+      users.push(newUser);
+      localStorage.setItem('kian_users_db', JSON.stringify(users));
+      currentUser = newUser;
+      localStorage.setItem('kian_current_user', JSON.stringify(currentUser));
+
+      updateUserUI();
+      showToast(currentLang === 'ar' ? 'تم إنشاء حسابك وإضافة 100 نقطة مكافآت!' : 'Account created! +100 welcome points added!');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('loginPhone').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const users = JSON.parse(localStorage.getItem('kian_users_db')) || [];
+
+      const found = users.find(u => u.phone === phone && u.pass === pass);
+      if (!found) {
+        showToast(currentLang === 'ar' ? 'بيانات الدخول غير صحيحة' : 'Invalid phone or password');
+        return;
+      }
+
+      currentUser = found;
+      localStorage.setItem('kian_current_user', JSON.stringify(currentUser));
+      updateUserUI();
+      showToast(currentLang === 'ar' ? `أهلاً بعودتك يا ${currentUser.name}` : `Welcome back, ${currentUser.name}`);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      redeemPointsActive = false;
+      localStorage.removeItem('kian_current_user');
+      updateUserUI();
+      renderCart();
+      closeAuthModal();
+    }
+
+    function updateUserUI() {
+      const headerText = document.getElementById('headerUserText');
+      const headerBadge = document.getElementById('headerPointsBadge');
+      const formsView = document.getElementById('authFormsView');
+      const profileView = document.getElementById('userProfileView');
+      const redeemBox = document.getElementById('pointsRedeemBox');
+
+      if (currentUser) {
+        headerText.textContent = currentUser.name.split(' ')[0];
+        headerBadge.textContent = `${currentUser.points} pts`;
+        headerBadge.classList.remove('hidden');
+
+        formsView.classList.add('hidden');
+        profileView.classList.remove('hidden');
+        document.getElementById('profileUserName').textContent = currentUser.name;
+        document.getElementById('profileUserPhone').textContent = currentUser.phone;
+        document.getElementById('profilePointsVal').textContent = currentUser.points;
+
+        if (!document.getElementById('custName').value) document.getElementById('custName').value = currentUser.name;
+        if (!document.getElementById('custPhone').value) document.getElementById('custPhone').value = currentUser.phone;
+
+        redeemBox.classList.remove('hidden');
+        document.getElementById('checkoutUserPoints').textContent = currentUser.points;
+        document.getElementById('checkoutPointsValue').textContent = Math.floor(currentUser.points / 10);
+      } else {
+        headerText.textContent = I18N[currentLang].nav_account;
+        headerBadge.classList.add('hidden');
+        formsView.classList.remove('hidden');
+        profileView.classList.add('hidden');
+        redeemBox.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 12. SUBMIT ORDER & GENERATE WHATSAPP INVOICE
+     */
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast(currentLang === 'ar' ? 'عربة التسوق فارغة!' : 'Your cart is empty!');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const city = document.getElementById('custCity').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const payMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const hasCustomItems = cart.some(item => item.isCustom || item.requiresArtwork);
+
+      const payLabels = {
+        cod: 'الدفع عند الاستلام (COD)',
+        bank: 'تحويل بنكي (Bank Transfer)'
+      };
+
+      const { subtotal, shipping, discount, total, pointsUsed } = calculateTotals();
+      const orderId = 'KIAN-' + Math.floor(100000 + Math.random() * 900000);
+
+      let earnedPoints = 0;
+      if (currentUser) {
+        earnedPoints = Math.floor(total);
+        currentUser.points = Math.max(0, currentUser.points - pointsUsed) + earnedPoints;
+        localStorage.setItem('kian_current_user', JSON.stringify(currentUser));
+
+        const users = JSON.parse(localStorage.getItem('kian_users_db')) || [];
+        const idx = users.findIndex(u => u.phone === currentUser.phone);
+        if (idx !== -1) {
+          users[idx].points = currentUser.points;
+          localStorage.setItem('kian_users_db', JSON.stringify(users));
+        }
+        updateUserUI();
+      }
+
+      const itemsLines = cart.map((item, i) =>
+        `${i + 1}. ${item.titleAr} (${item.size}) × ${item.qty} = ${item.price * item.qty} ر.س${item.note ? ` [${item.note}]` : ''}`
+      ).join('\n');
+
+      const artworkLine = hasCustomItems
+        ? '\n⚠️ *مرفق مطلوب من العميل:* سأرسل صورة التصميم في محادثة واتساب الآن.'
+        : '';
+
+      const receiptText =
+`🛍️ *طلب جديد من متجر KIAN CLOTHING*
+رقم الطلب: *${orderId}*
+-------------------------
+👤 *بيانات العميل:*
+الاسم: ${name}
+الجوال: ${phone}
+العنوان: ${city} - ${address}
+-------------------------
+👕 *المنتجات:*
+${itemsLines}${artworkLine}
+-------------------------
+💳 *الدفع:* ${payLabels[payMethod]}
+${appliedCoupon ? `🎟️ كوبون الخصم: ${appliedCoupon.code}\n` : ''}المجموع الفرعي: ${subtotal} ر.س
+التوصيل: ${shipping} ر.س
+الخصم: -${discount} ر.س
+💰 *الإجمالي النهائي: ${total} ر.س*`;
+
+      document.getElementById('customArtworkReminder').classList.toggle('hidden', !hasCustomItems);
+      document.getElementById('orderReceiptPreview').textContent = receiptText;
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(receiptText)}`;
+      document.getElementById('whatsappSendLink').href = waUrl;
+
+      const modal = document.getElementById('orderSuccessModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      clearCart();
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderSuccessModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
