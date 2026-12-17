@@ -617,7 +617,7 @@
               </div>
               <p class="text-[11px] text-zinc-400 pt-1">
                 <i class="fa-solid fa-award text-gold me-1"></i>
-                <span data-i18n="earn_points_note">ستحصل على 1 نقطة مكافآت مقابل كل 1 ريال تنفقه عند تسجيل الدخول!</span>
+                <span data-i18n="earn_points_note">يتم إرسال وإضافة نقاط المكافآت بعد تحويل الفلوس وتأكيد الطلب!</span>
               </p>
             </div>
           </div>
@@ -743,12 +743,12 @@
             <i class="fa-solid fa-crown"></i>
           </span>
           <h3 class="text-2xl font-black text-white" data-i18n="auth_title">نادي مكافآت KIAN</h3>
-          <p class="text-xs text-zinc-400 mt-1" data-i18n="auth_sub">سجّل الآن واحصل على 100 نقطة ترحيبية فورية!</p>
+          <p class="text-xs text-zinc-400 mt-1" data-i18n="auth_sub">تُضاف نقاط المكافآت بعد تحويل الفلوس وتأكيد الطلب!</p>
         </div>
 
         <!-- Tabs -->
         <div class="grid grid-cols-2 gap-2 p-1 bg-obsidian rounded-xl mb-5">
-          <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg bg-gold text-obsidian text-xs font-extrabold" data-i18n="tab_register">حساب جديد (+100 نقطة)</button>
+          <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg bg-gold text-obsidian text-xs font-extrabold" data-i18n="tab_register">حساب جديد</button>
           <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-zinc-400 text-xs font-bold" data-i18n="tab_login">تسجيل الدخول</button>
         </div>
 
@@ -766,7 +766,7 @@
             <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="auth_pass">كلمة المرور</label>
             <input type="password" id="regPass" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" />
           </div>
-          <button type="submit" class="gold-btn w-full py-3.5 rounded-xl text-sm" data-i18n="btn_create_acc">إنشاء الحساب واستلام 100 نقطة</button>
+          <button type="submit" class="gold-btn w-full py-3.5 rounded-xl text-sm" data-i18n="btn_create_acc">إنشاء الحساب</button>
         </form>
 
         <!-- Login Form -->
@@ -795,8 +795,9 @@
 
         <div class="bg-obsidian border border-gold/40 rounded-2xl p-5">
           <span class="text-xs text-zinc-400 block" data-i18n="profile_pts_lbl">رصيد مكافآتك الحالي</span>
-          <span id="profilePointsVal" class="text-4xl font-black text-gold my-1 block">100</span>
-          <span class="text-xs text-emerald-400 font-bold" data-i18n="profile_pts_rule">كل 10 نقاط = 1 ريال خصم عند الدفع</span>
+          <span id="profilePointsVal" class="text-4xl font-black text-gold my-1 block">0</span>
+          <span class="text-xs text-emerald-400 font-bold block" data-i18n="profile_pts_rule">كل 10 نقاط = 1 ريال خصم عند الدفع</span>
+          <span class="text-[11px] text-zinc-400 mt-1.5 block" data-i18n="points_after_payment_note">تُضاف النقاط بعد تحويل الفلوس وتأكيد الطلب</span>
         </div>
 
         <button type="button" onclick="logoutUser()" class="w-full py-3 rounded-xl border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-extrabold transition" data-i18n="btn_logout">
@@ -821,7 +822,7 @@
       </div>
       <h3 class="text-2xl font-black text-white" data-i18n="order_done_title">تم تسجيل طلبك بنجاح!</h3>
       <p class="text-sm text-zinc-300 leading-relaxed" data-i18n="order_done_desc">
-        شكراً لثقتك بـ <strong class="text-gold">KIAN CLOTHING</strong>. اضغط على الزر أدناه لإرسال تفاصيل فاتورتك مباشرة عبر واتساب لتأكيد الشحن الفوري.
+        شكراً لثقتك بـ <strong class="text-gold">KIAN CLOTHING</strong>. اضغط على الزر أدناه لإرسال تفاصيل فاتورتك مباشرة عبر واتساب، وسيتم إرسال وإضافة نقاط المكافآت بعد تحويل الفلوس وتأكيد الطلب.
       </p>
       <div id="customArtworkReminder" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-xs leading-relaxed text-start" data-i18n="custom_artwork_modal_note">
         <strong class="block text-amber-300 mb-1"><i class="fa-solid fa-image me-1"></i> تنبيه بخصوص صورة التصميم الخاص:</strong>
@@ -1171,7 +1172,7 @@
         sum_shipping: 'رسوم التوصيل',
         sum_discount: 'الخصم (قسيمة + نقاط)',
         sum_total: 'الإجمالي النهائي',
-        earn_points_note: 'ستحصل على 1 نقطة مكافآت مقابل كل 1 ريال تنفقه عند تسجيل الدخول!',
+        earn_points_note: 'يتم إرسال وإضافة نقاط المكافآت بعد تحويل الفلوس وتأكيد الطلب!',
         checkout_heading: 'بيانات الشحن وطريقة الدفع',
         chk_name: 'الاسم الكامل *',
         ph_name: 'محمد العتيبي',
@@ -1196,19 +1197,20 @@
         add_to_cart: 'أضف للعربة',
         empty_cart: 'عربة التسوق فارغة حالياً. تصفح المنتجات أو العروض لإضافة قطعك!',
         auth_title: 'نادي مكافآت KIAN',
-        auth_sub: 'سجّل الآن واحصل على 100 نقطة ترحيبية فورية!',
-        tab_register: 'حساب جديد (+100 نقطة)',
+        auth_sub: 'تُضاف نقاط المكافآت بعد تحويل الفلوس وتأكيد الطلب!',
+        tab_register: 'حساب جديد',
         tab_login: 'تسجيل الدخول',
         auth_name: 'الاسم',
         auth_phone: 'رقم الجوال',
         auth_pass: 'كلمة المرور',
-        btn_create_acc: 'إنشاء الحساب واستلام 100 نقطة',
+        btn_create_acc: 'إنشاء الحساب',
         btn_login: 'دخول',
         profile_pts_lbl: 'رصيد مكافآتك الحالي',
         profile_pts_rule: 'كل 10 نقاط = 1 ريال خصم عند الدفع',
+        points_after_payment_note: 'تُضاف النقاط بعد تحويل الفلوس وتأكيد الطلب',
         btn_logout: 'تسجيل الخروج',
         order_done_title: 'تم تسجيل طلبك بنجاح!',
-        order_done_desc: 'شكراً لثقتك بـ KIAN CLOTHING. اضغط على الزر أدناه لإرسال تفاصيل فاتورتك مباشرة عبر واتساب لتأكيد الشحن الفوري.',
+        order_done_desc: 'شكراً لثقتك بـ <strong class="text-gold">KIAN CLOTHING</strong>. اضغط على الزر أدناه لإرسال تفاصيل فاتورتك مباشرة عبر واتساب، وسيتم إرسال وإضافة نقاط المكافآت بعد تحويل الفلوس وتأكيد الطلب.',
         custom_artwork_modal_note: '<strong class="block text-amber-300 mb-1"><i class="fa-solid fa-image me-1"></i> تنبيه بخصوص صورة التصميم الخاص:</strong> بعد فتح محادثة واتساب، يرجى إرفاق صورة التصميم من جهازك مباشرة في الشات مع ذكر رقم الطلب حتى نتمكن من معاينتها وتنفيذها بدقة.',
         send_wa_btn: 'إرسال الطلب عبر واتساب',
         close_btn: 'إغلاق'
@@ -1288,7 +1290,7 @@
         sum_shipping: 'Delivery Fee',
         sum_discount: 'Discount (Coupon + Points)',
         sum_total: 'Grand Total',
-        earn_points_note: 'Earn 1 Loyalty Point for every 1 SAR spent when logged in!',
+        earn_points_note: 'Loyalty points are issued and added after payment transfer and order confirmation!',
         checkout_heading: 'Shipping & Payment Method',
         chk_name: 'Full Name *',
         ph_name: 'Mohammed Al-Otaibi',
@@ -1313,19 +1315,20 @@
         add_to_cart: 'Add to Cart',
         empty_cart: 'Your cart is currently empty. Explore products or offers to add items!',
         auth_title: 'KIAN Rewards Club',
-        auth_sub: 'Sign up now and receive 100 instant welcome points!',
-        tab_register: 'Sign Up (+100 pts)',
+        auth_sub: 'Loyalty points are added after payment transfer and order confirmation!',
+        tab_register: 'Sign Up',
         tab_login: 'Login',
         auth_name: 'Full Name',
         auth_phone: 'Mobile Number',
         auth_pass: 'Password',
-        btn_create_acc: 'Create Account & Claim 100 Pts',
+        btn_create_acc: 'Create Account',
         btn_login: 'Sign In',
         profile_pts_lbl: 'Your Loyalty Balance',
         profile_pts_rule: 'Every 10 pts = 1 SAR discount at checkout',
+        points_after_payment_note: 'Points are added after payment transfer and order confirmation',
         btn_logout: 'Sign Out',
         order_done_title: 'Order Placed Successfully!',
-        order_done_desc: 'Thank you for choosing KIAN CLOTHING. Click below to send your formatted invoice directly via WhatsApp for instant dispatch.',
+        order_done_desc: 'Thank you for choosing <strong class="text-gold">KIAN CLOTHING</strong>. Click below to send your formatted invoice directly via WhatsApp; loyalty points will be sent and added after payment transfer and order confirmation.',
         custom_artwork_modal_note: '<strong class="block text-amber-300 mb-1"><i class="fa-solid fa-image me-1"></i> Custom Artwork Reminder:</strong> Once WhatsApp opens, please attach your design image directly in the chat along with your order ID so we can review and produce it accurately.',
         send_wa_btn: 'Send Order via WhatsApp',
         close_btn: 'Close'
@@ -1986,14 +1989,14 @@
         return;
       }
 
-      const newUser = { name, phone, pass, points: 100 };
+      const newUser = { name, phone, pass, points: 0 };
       users.push(newUser);
       localStorage.setItem('kian_users_db', JSON.stringify(users));
       currentUser = newUser;
       localStorage.setItem('kian_current_user', JSON.stringify(currentUser));
 
       updateUserUI();
-      showToast(currentLang === 'ar' ? 'تم إنشاء حسابك وإضافة 100 نقطة مكافآت!' : 'Account created! +100 welcome points added!');
+      showToast(currentLang === 'ar' ? 'تم إنشاء حسابك بنجاح! تُضاف النقاط بعد تحويل الفلوس وتأكيد الطلب.' : 'Account created! Points are added after payment transfer and order confirmation.');
     }
 
     function handleLogin(e) {
@@ -2080,11 +2083,11 @@
 
       const { subtotal, shipping, discount, total, pointsUsed } = calculateTotals();
       const orderId = 'KIAN-' + Math.floor(100000 + Math.random() * 900000);
+      const pendingPoints = Math.floor(total);
 
-      let earnedPoints = 0;
-      if (currentUser) {
-        earnedPoints = Math.floor(total);
-        currentUser.points = Math.max(0, currentUser.points - pointsUsed) + earnedPoints;
+      if (currentUser && pointsUsed > 0) {
+        currentUser.points = Math.max(0, currentUser.points - pointsUsed);
+        redeemPointsActive = false;
         localStorage.setItem('kian_current_user', JSON.stringify(currentUser));
 
         const users = JSON.parse(localStorage.getItem('kian_users_db')) || [];
@@ -2120,7 +2123,8 @@ ${itemsLines}${artworkLine}
 ${appliedCoupon ? `🎟️ كوبون الخصم: ${appliedCoupon.code}\n` : ''}المجموع الفرعي: ${subtotal} ر.س
 التوصيل: ${shipping} ر.س
 الخصم: -${discount} ر.س
-💰 *الإجمالي النهائي: ${total} ر.س*`;
+💰 *الإجمالي النهائي: ${total} ر.س*
+🎁 *نقاط الطلب (${pendingPoints} نقطة):* تُرسل وتُضاف بعد تحويل الفلوس وتأكيد الطلب.`;
 
       document.getElementById('customArtworkReminder').classList.toggle('hidden', !hasCustomItems);
       document.getElementById('orderReceiptPreview').textContent = receiptText;
