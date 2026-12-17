@@ -162,7 +162,7 @@
        ======================================================================== -->
   <div
     id="kianSplashScreen"
-    onclick="dismissSplashScreen(5000)"
+    onclick="dismissSplashScreen()"
     title="اضغط للدخول"
     class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian cursor-pointer select-none px-6"
   >
@@ -1439,7 +1439,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      window._splashTimer = setTimeout(dismissSplashScreen, 1650);
+      window._splashTimer = setTimeout(dismissSplashScreen, 3000);
       document.getElementById('ibanText').textContent = STORE_CONFIG.iban;
       document.getElementById('displayBankName').textContent = STORE_CONFIG.accountHolder;
       applyLanguage(currentLang);
