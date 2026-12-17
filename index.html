@@ -645,7 +645,8 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_city">المدينة *</label>
-                  <input type="text" id="custCity" data-i18n-placeholder="ph_city" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="الرياض / جدة / الدمام..." />
+                  <input type="text" id="custCity" value="الرياض" readonly required class="w-full bg-obsidian/80 border border-gold/30 rounded-xl px-4 py-3 text-gold text-sm font-bold outline-none cursor-not-allowed" />
+                  <p class="text-[11px] text-zinc-400 mt-1.5" data-i18n="city_soon_note">هنوفر التوصيل لباقي مناطق المملكه قريبا</p>
                 </div>
                 <div>
                   <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_address">الحي والشارع *</label>
@@ -1176,7 +1177,8 @@
         ph_name: 'محمد العتيبي',
         chk_phone: 'رقم الجوال (واتساب) *',
         chk_city: 'المدينة *',
-        ph_city: 'الرياض / جدة / الدمام...',
+        fixed_city: 'الرياض',
+        city_soon_note: 'هنوفر التوصيل لباقي مناطق المملكه قريبا',
         chk_address: 'الحي والشارع *',
         ph_address: 'حي الياسمين، شارع...',
         pay_method_title: 'اختر طريقة الدفع *',
@@ -1292,7 +1294,8 @@
         ph_name: 'Mohammed Al-Otaibi',
         chk_phone: 'Mobile Number (WhatsApp) *',
         chk_city: 'City *',
-        ph_city: 'Riyadh / Jeddah / Dammam...',
+        fixed_city: 'Riyadh',
+        city_soon_note: 'Delivery to other regions of the Kingdom coming soon',
         chk_address: 'District & Street *',
         ph_address: 'Al Yasmin Dist., Street...',
         pay_method_title: 'Select Payment Method *',
@@ -1400,6 +1403,11 @@
           el.placeholder = I18N[lang][key];
         }
       });
+
+      const cityInput = document.getElementById('custCity');
+      if (cityInput && I18N[lang].fixed_city) {
+        cityInput.value = I18N[lang].fixed_city;
+      }
     }
 
     function toggleMobileMenu() {
@@ -2060,7 +2068,7 @@
 
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
-      const city = document.getElementById('custCity').value.trim();
+      const city = I18N[currentLang].fixed_city || 'الرياض';
       const address = document.getElementById('custAddress').value.trim();
       const payMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
       const hasCustomItems = cart.some(item => item.isCustom || item.requiresArtwork);
