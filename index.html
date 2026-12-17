@@ -55,6 +55,48 @@
       overflow-x: hidden;
     }
 
+    /* Splash Screen Animation */
+    @keyframes splashLogoIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(8px);
+        filter: drop-shadow(0 0 0 rgba(192, 192, 192, 0));
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.03) translateY(0);
+        filter: drop-shadow(0 0 22px rgba(192, 192, 192, 0.42));
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 14px rgba(192, 192, 192, 0.25));
+      }
+    }
+
+    @keyframes splashLineGrow {
+      0% { width: 0; opacity: 0; }
+      100% { width: 120px; opacity: 1; }
+    }
+
+    #kianSplashScreen {
+      transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #kianSplashScreen.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo-anim {
+      animation: splashLogoIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-line-anim {
+      animation: splashLineGrow 0.9s ease-out 0.25s forwards;
+    }
+
     /* Woven Dark Textile Pattern Overlay + Local Background Image Support */
     .kian-fabric-bg {
       background-color: #0A0A0A;
@@ -114,6 +156,43 @@
 </head>
 
 <body class="font-arabic antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- ========================================================================
+       OPENING SPLASH SCREEN (شاشة افتتاحية بشعار KIAN)
+       ======================================================================== -->
+  <div
+    id="kianSplashScreen"
+    onclick="dismissSplashScreen()"
+    title="اضغط للدخول"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian cursor-pointer select-none px-6"
+  >
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,rgba(192,192,192,0.14),transparent_65%)]"></div>
+
+    <div class="relative z-10 flex flex-col items-center text-center splash-logo-anim">
+      <img
+        src="logo.png"
+        alt="KIAN CLOTHING"
+        class="h-28 sm:h-36 w-auto object-contain mb-4"
+        onerror="this.style.display='none'; document.getElementById('splash-svg-fallback').classList.remove('hidden');"
+      />
+
+      <div id="splash-svg-fallback" class="hidden flex flex-col items-center gap-3 mb-4">
+        <svg class="w-16 h-20 text-white" viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="3.2">
+          <path d="M40 6 C22 28, 22 52, 40 72 C58 52, 58 28, 40 6 Z" stroke="#C0C0C0"/>
+          <path d="M40 24 C16 44, 16 70, 40 94 C64 70, 64 44, 40 24 Z" />
+          <path d="M24 38 C10 54, 14 76, 32 90" stroke="#C0C0C0"/>
+          <path d="M56 38 C70 54, 66 76, 48 90" stroke="#C0C0C0"/>
+        </svg>
+        <div class="leading-none">
+          <span class="block text-4xl sm:text-5xl font-black tracking-[0.25em] text-white">KIAN</span>
+          <span class="block text-xs tracking-[0.42em] text-gold font-semibold mt-2">CLOTHING</span>
+        </div>
+      </div>
+
+      <div class="h-[2px] w-0 bg-gradient-to-r from-transparent via-gold to-transparent splash-line-anim"></div>
+      <p class="text-[11px] tracking-[0.35em] text-zinc-400 uppercase mt-3 font-bold">KIAN STREETWEAR</p>
+    </div>
+  </div>
 
   <!-- ========================================================================
        TOP ANNOUNCEMENT BAR
@@ -1350,9 +1429,17 @@
     let currentUser = JSON.parse(localStorage.getItem('kian_current_user')) || null;
 
     /**
-     * 5. INITIALIZATION
+     * 5. INITIALIZATION & SPLASH SCREEN
      */
+    function dismissSplashScreen() {
+      const splash = document.getElementById('kianSplashScreen');
+      if (!splash || splash.classList.contains('splash-hide')) return;
+      splash.classList.add('splash-hide');
+      if (window._splashTimer) clearTimeout(window._splashTimer);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      window._splashTimer = setTimeout(dismissSplashScreen, 1650);
       document.getElementById('ibanText').textContent = STORE_CONFIG.iban;
       document.getElementById('displayBankName').textContent = STORE_CONFIG.accountHolder;
       applyLanguage(currentLang);
