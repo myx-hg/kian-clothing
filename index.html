@@ -500,6 +500,7 @@
               <input
                 type="text"
                 id="customTextInput"
+                data-i18n-placeholder="ph_custom_text"
                 oninput="updateCustomPreview()"
                 maxlength="28"
                 placeholder="مثال: اسمك، عبارة، أو وصف شعارك..."
@@ -574,6 +575,7 @@
                 <input
                   type="text"
                   id="couponInput"
+                  data-i18n-placeholder="ph_coupon"
                   placeholder="ادخل كود الخصم "
                   class="flex-1 bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm font-bold uppercase outline-none"
                 />
@@ -632,7 +634,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_name">الاسم الكامل *</label>
-                  <input type="text" id="custName" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="محمد العتيبي" />
+                  <input type="text" id="custName" data-i18n-placeholder="ph_name" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="محمد العتيبي" />
                 </div>
                 <div>
                   <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_phone">رقم الجوال (واتساب) *</label>
@@ -643,11 +645,11 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_city">المدينة *</label>
-                  <input type="text" id="custCity" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="الرياض / جدة / الدمام..." />
+                  <input type="text" id="custCity" data-i18n-placeholder="ph_city" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="الرياض / جدة / الدمام..." />
                 </div>
                 <div>
                   <label class="block text-xs font-extrabold text-zinc-300 mb-1.5" data-i18n="chk_address">الحي والشارع *</label>
-                  <input type="text" id="custAddress" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="حي الياسمين، شارع..." />
+                  <input type="text" id="custAddress" data-i18n-placeholder="ph_address" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="حي الياسمين، شارع..." />
                 </div>
               </div>
 
@@ -919,9 +921,9 @@
         backImage: 'mond1.jpg',
         frontImage: 'mond2.jpg',
         sizes: ['S', 'M', 'L', 'XL'],
-        titleAr: 'هودي KIAN "وجبة بنحرق / نفسي أوصلك الحرق" (مقاس عادي)',
+        titleAr: 'هودي KIAN "وحبة بنحرق / نفسي أوصلك الحرق" (مقاس عادي)',
         titleEn: 'KIAN Double-Sided Graphic Hoodie (Regular Fit)',
-        descAr: 'هودي أسود بمقاس عادي؛ الضهر بجرافيك فني وعبارة "نفسي أوصلك الحرق"، والوجه بطباعة "وجبة بنحرق وجبة بنفوق" وعبارة "واخترنا نموت" على الكم.',
+        descAr: 'هودي أسود بمقاس عادي؛ الضهر بجرافيك فني وعبارة "نفسي أوصلك الحرق"، والوجه بطباعة "وحبة بنحرق وحبة بنفوق" وعبارة "واخترنا نموت" على الكم.',
         descEn: 'Black regular-fit hoodie with full back graphic artwork and front chest/sleeve print.',
         price: 100,
         colors: REGULAR_COLORS,
@@ -1150,6 +1152,7 @@
         place_back: 'الظهر كامل (خلفي)',
         place_both: 'أمامي + خلفي (+20 ر.س)',
         custom_text_lbl: 'النص المطلوب طباعته أو وصف الرسمة',
+        ph_custom_text: 'مثال: اسمك، عبارة، أو وصف شعارك...',
         custom_file_lbl: 'تحديد صورة التصميم (سيتم إرسالها كصورة في محادثة واتساب بعد تأكيد الطلب)',
         custom_file_hint: '<i class="fa-brands fa-whatsapp me-1"></i> روابط واتساب لا ترفع الملفات تلقائياً؛ بعد إتمام الطلب سيظهر لك زر مباشر لإرسال صورة التصميم في المحادثة مع رقم طلبك.',
         custom_add_btn: 'إضافة التصميم الخاص إلى العربة',
@@ -1158,6 +1161,7 @@
         cart_items_heading: 'المنتجات المختارة',
         cart_clear: 'إفراغ العربة',
         coupon_heading: 'قسيمة الخصم (Promo Code)',
+        ph_coupon: 'ادخل كود الخصم ',
         coupon_apply: 'تطبيق',
         points_avail_lbl: 'رصيد نقاط المكافآت المتاح:',
         points_unit: 'نقطة',
@@ -1169,9 +1173,12 @@
         earn_points_note: 'ستحصل على 1 نقطة مكافآت مقابل كل 1 ريال تنفقه عند تسجيل الدخول!',
         checkout_heading: 'بيانات الشحن وطريقة الدفع',
         chk_name: 'الاسم الكامل *',
+        ph_name: 'محمد العتيبي',
         chk_phone: 'رقم الجوال (واتساب) *',
         chk_city: 'المدينة *',
+        ph_city: 'الرياض / جدة / الدمام...',
         chk_address: 'الحي والشارع *',
+        ph_address: 'حي الياسمين، شارع...',
         pay_method_title: 'اختر طريقة الدفع *',
         pay_cod: 'الدفع عند الاستلام',
         pay_cod_sub: 'ادفع نقداً أو شبكة عند استلام طلبك',
@@ -1261,6 +1268,7 @@
         place_back: 'Full Back',
         place_both: 'Front + Back (+20 SAR)',
         custom_text_lbl: 'Custom Text or Graphic Description',
+        ph_custom_text: 'e.g. Your name, quote, or logo description...',
         custom_file_lbl: 'Select Design Image (Attach directly as a photo in WhatsApp after order confirmation)',
         custom_file_hint: '<i class="fa-brands fa-whatsapp me-1"></i> WhatsApp links cannot upload files automatically; after placing the order, attach your artwork image directly in the WhatsApp chat with your order ID.',
         custom_add_btn: 'Add Custom Piece to Cart',
@@ -1269,6 +1277,7 @@
         cart_items_heading: 'Selected Items',
         cart_clear: 'Clear Cart',
         coupon_heading: 'Promo / Coupon Code',
+        ph_coupon: 'Enter promo code',
         coupon_apply: 'Apply',
         points_avail_lbl: 'Available Loyalty Points:',
         points_unit: 'pts',
@@ -1280,9 +1289,12 @@
         earn_points_note: 'Earn 1 Loyalty Point for every 1 SAR spent when logged in!',
         checkout_heading: 'Shipping & Payment Method',
         chk_name: 'Full Name *',
+        ph_name: 'Mohammed Al-Otaibi',
         chk_phone: 'Mobile Number (WhatsApp) *',
         chk_city: 'City *',
+        ph_city: 'Riyadh / Jeddah / Dammam...',
         chk_address: 'District & Street *',
+        ph_address: 'Al Yasmin Dist., Street...',
         pay_method_title: 'Select Payment Method *',
         pay_cod: 'Cash on Delivery',
         pay_cod_sub: 'Pay cash or POS upon delivery',
@@ -1379,6 +1391,13 @@
         const key = el.getAttribute('data-i18n');
         if (I18N[lang][key]) {
           el.innerHTML = I18N[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang][key]) {
+          el.placeholder = I18N[lang][key];
         }
       });
     }
