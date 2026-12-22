@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kian-cloth.netlify.app/sitemap.xml
